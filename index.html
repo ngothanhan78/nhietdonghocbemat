@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhiệt Động Lực Học Bề Mặt Phân Chia Pha — Toàn Tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#08142a;--bg2:#0f2040;--bg3:#162e58;--bg4:#1e3d70;
+  --tl:#0fa3b1;--tll:#2ec4d4;--tlp:rgba(15,163,177,.12);
+  --gd:#e8b84b;--gdp:rgba(232,184,75,.14);
+  --vi:#9b72cf;--vip:rgba(155,114,207,.13);
+  --co:#e8785a;--cop:rgba(232,120,90,.13);
+  --gr:#3dd68c;--grp:rgba(61,214,140,.12);
+  --cr:#f0ece4;--tx:#d4dde8;--txm:#8a9ab5;--txd:#5a6e8a;
+  --bd:rgba(100,140,200,.15);--bd2:rgba(100,140,200,.28);
+  --ok:#3dd68c;--er:#f06464;--sw:296px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh;line-height:1.7;}
+
+/* SIDEBAR */
+#sb{width:var(--sw);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--bd);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;display:flex;flex-direction:column;}
+#sb::-webkit-scrollbar{width:3px;}
+#sb::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px;}
+.sb-hd{padding:20px 18px 14px;border-bottom:1px solid var(--bd);}
+.sb-br{font-family:'Crimson Pro',serif;font-size:16px;font-weight:600;color:var(--tll);line-height:1.3;}
+.sb-su{font-size:9.5px;color:var(--txd);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.pb{padding:10px 18px;border-bottom:1px solid var(--bd);}
+.pb-lb{font-size:10.5px;color:var(--txm);margin-bottom:5px;display:flex;justify-content:space-between;}
+.pb-tr{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden;}
+.pb-fi{height:100%;background:linear-gradient(90deg,var(--tl),var(--vi));border-radius:2px;transition:width .5s ease;width:0%;}
+nav{padding:6px 0;flex:1;}
+.nl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--txd);padding:9px 18px 3px;}
+.ni{display:flex;align-items:center;gap:7px;padding:6px 18px;cursor:pointer;font-size:11.5px;color:var(--txm);transition:all .18s;border-left:2px solid transparent;text-decoration:none;}
+.ni:hover{color:var(--tx);background:rgba(15,163,177,.05);}
+.ni.active{color:var(--tll);background:var(--tlp);border-left-color:var(--tl);}
+.ni .nn{font-size:9.5px;color:var(--txd);font-family:'JetBrains Mono',monospace;min-width:18px;}
+.ni .ck{margin-left:auto;color:var(--ok);font-size:10px;opacity:0;transition:opacity .3s;}
+.ni.done .ck{opacity:1;}
+
+/* MAIN */
+#mn{margin-left:var(--sw);flex:1;min-height:100vh;}
+.tb{background:rgba(8,20,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:11px 38px;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--txd);}
+.tb .bc{color:var(--tl);}
+.tb .ct{color:var(--tx);font-weight:500;}
+.ca{padding:0 38px 80px;max-width:900px;}
+
+/* HERO */
+.hero{padding:48px 38px 38px;border-bottom:1px solid var(--bd);max-width:900px;}
+.htag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);margin-bottom:11px;}
+.httl{font-family:'Crimson Pro',serif;font-size:44px;font-weight:300;line-height:1.15;color:var(--cr);margin-bottom:15px;}
+.httl em{font-style:italic;color:var(--tll);}
+.hdsc{font-size:14.5px;color:var(--txm);max-width:640px;line-height:1.85;margin-bottom:24px;}
+.hst{display:flex;gap:26px;flex-wrap:wrap;}
+.hst .num{font-family:'Crimson Pro',serif;font-size:28px;font-weight:600;color:var(--gd);}
+.hst .lb{font-size:11px;color:var(--txd);}
+
+/* SECTIONS */
+.sc{padding:52px 0;border-bottom:1px solid var(--bd);}
+.sc:last-child{border-bottom:none;}
+.stg{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.stg.tl{color:var(--tl);}.stg.vl{color:var(--vi);}.stg.gd{color:var(--gd);}.stg.co{color:var(--co);}
+.stt{font-family:'Crimson Pro',serif;font-size:32px;font-weight:400;color:var(--cr);margin-bottom:8px;line-height:1.2;}
+.ssu{font-size:13px;color:var(--txm);margin-bottom:24px;}
+h3.sh{font-family:'Crimson Pro',serif;font-size:20px;font-weight:600;color:var(--cr);margin:26px 0 9px;}
+p{font-size:14px;line-height:1.85;color:var(--tx);margin-bottom:12px;}
+
+/* CARDS */
+.cd{background:var(--bg2);border:1px solid var(--bd);border-radius:11px;padding:18px 22px;margin:14px 0;}
+.cd.gd{background:var(--gdp);border-color:rgba(232,184,75,.28);}
+.cd.tl{background:var(--tlp);border-color:rgba(15,163,177,.22);}
+.cd.vl{background:var(--vip);border-color:rgba(155,114,207,.28);}
+.cd.co{background:var(--cop);border-color:rgba(232,120,90,.28);}
+.cd.gr{background:var(--grp);border-color:rgba(61,214,140,.22);}
+.cd.dk{background:rgba(8,20,42,.7);border-color:var(--bd2);}
+.clb{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.cd.tl .clb{color:var(--tll);} .cd.vl .clb{color:var(--vi);} .cd.co .clb{color:var(--co);} .cd.gr .clb{color:var(--gr);}
+.clb::before{content:'';display:block;width:14px;height:1px;background:currentColor;}
+
+/* EQUATIONS */
+.eq{background:rgba(8,20,42,.8);border:1px solid rgba(232,184,75,.38);border-radius:10px;padding:15px 22px;margin:14px 0;text-align:center;position:relative;overflow:hidden;}
+.eq::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gd),transparent);}
+.eq.vl{border-color:rgba(155,114,207,.38);}.eq.vl::before{background:linear-gradient(90deg,transparent,var(--vi),transparent);}
+.eq.tl{border-color:rgba(15,163,177,.38);}.eq.tl::before{background:linear-gradient(90deg,transparent,var(--tl),transparent);}
+.eq.co{border-color:rgba(232,120,90,.38);}.eq.co::before{background:linear-gradient(90deg,transparent,var(--co),transparent);}
+.eql{font-size:9.5px;color:var(--txd);position:absolute;top:7px;right:12px;font-family:'JetBrains Mono',monospace;}
+.eqd{font-size:11.5px;color:var(--txm);margin-top:6px;}
+
+/* TABLE */
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0;}
+.dt th{background:var(--bg4);padding:8px 12px;text-align:left;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--tll);font-weight:500;}
+.dt td{padding:8px 12px;border-bottom:1px solid var(--bd);color:var(--tx);}
+.dt tr:hover td{background:rgba(15,163,177,.03);}
+.dt tr:last-child td{border-bottom:none;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
+
+/* CALC PANEL */
+.cp{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;overflow:hidden;margin:18px 0;}
+.ch{background:var(--bg3);padding:12px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
+.ci{width:28px;height:28px;border-radius:7px;background:var(--tlp);border:1px solid rgba(15,163,177,.3);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.ctt{font-size:12.5px;font-weight:500;color:var(--cr);}
+.cds{font-size:10.5px;color:var(--txd);}
+.cb{padding:18px;}
+.cr{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.cr label{font-size:12px;color:var(--txm);min-width:185px;}
+.cr input[type="range"]{flex:1;accent-color:var(--tl);}
+.cr .vl2{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gd);min-width:80px;text-align:right;}
+.rr{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:12px 15px;margin-top:5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.rr .rl{font-size:11.5px;color:var(--txd);}
+.rr .rv{font-family:'Crimson Pro',serif;font-size:24px;color:var(--tll);font-weight:600;}
+.rr .ru{font-size:11.5px;color:var(--txm);}
+canvas.cc{max-height:230px;margin-top:12px;}
+
+/* QUIZ */
+.qp{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;overflow:hidden;margin:26px 0;}
+.qh{background:linear-gradient(135deg,var(--bg3),var(--bg4));padding:12px 18px;border-bottom:1px solid var(--bd);font-size:12.5px;color:var(--vi);font-weight:500;}
+.qb{padding:18px;}
+.qq{font-size:13.5px;color:var(--cr);margin-bottom:12px;line-height:1.65;}
+.qo-wrap{display:flex;flex-direction:column;gap:6px;}
+.qo{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:12px;color:var(--txm);transition:all .18s;display:flex;align-items:flex-start;gap:8px;}
+.qo:hover{border-color:var(--vi);color:var(--tx);background:var(--vip);}
+.qo.ok{border-color:var(--ok);background:rgba(61,214,140,.1);color:var(--ok);}
+.qo.ng{border-color:var(--er);background:rgba(240,100,100,.1);color:var(--er);}
+.qo .k{width:20px;height:20px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9.5px;flex-shrink:0;margin-top:1px;}
+.qfb{margin-top:12px;padding:9px 12px;border-radius:8px;font-size:12px;line-height:1.65;display:none;}
+.qfb.show{display:block;}
+.qfb.ok-f{background:rgba(61,214,140,.1);border:1px solid rgba(61,214,140,.3);color:var(--ok);}
+.qfb.ng-f{background:rgba(240,100,100,.1);border:1px solid rgba(240,100,100,.3);color:#ff9e9e;}
+.qnx{margin-top:12px;padding:7px 15px;background:var(--vip);border:1px solid var(--vi);border-radius:7px;color:var(--vi);font-size:11.5px;cursor:pointer;display:none;transition:all .18s;align-items:center;gap:5px;}
+.qnx:hover{background:var(--vi);color:var(--bg);}
+.qnx.show{display:inline-flex;}
+
+/* MISC */
+.dcw{background:var(--bg);border:1px solid var(--bd);border-radius:11px;overflow:hidden;margin:14px 0;}
+strong{color:var(--cr);font-weight:600;} em{color:var(--tll);font-style:italic;}
+.al{background:rgba(232,184,75,.08);border-left:3px solid var(--gd);border-radius:0 7px 7px 0;padding:11px 15px;margin:12px 0;font-size:13px;}
+.al.info{background:var(--tlp);border-left-color:var(--tl);}
+.al.vio{background:var(--vip);border-left-color:var(--vi);}
+.al.cor{background:var(--cop);border-left-color:var(--co);}
+ul.cl,ol.cl{padding-left:17px;margin:8px 0 12px;font-size:13.5px;color:var(--tx);}
+ul.cl li,ol.cl li{margin-bottom:6px;line-height:1.7;}
+ul.cl li::marker{color:var(--tl);} ol.cl li::marker{color:var(--gd);}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;}
+.pills span{background:var(--bg3);border:1px solid var(--bd2);border-radius:18px;padding:4px 12px;font-size:11px;color:var(--txm);}
+.ht{color:var(--tll);} .hg{color:var(--gd);} .hv{color:var(--vi);} .hco{color:var(--co);}
+
+@keyframes fl1{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-4px)}}
+@keyframes fl2{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,3px)}}
+@keyframes fl3{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,5px)}}
+@keyframes flo{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+
+@media(max-width:860px){
+  #sb{transform:translateX(-100%);transition:transform .3s;}
+  #mn{margin-left:0;}
+  .ca{padding:0 18px 60px;}
+  .hero{padding:32px 18px 24px;}
+  .httl{font-size:30px;}
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sb">
+  <div class="sb-hd">
+    <div class="sb-br">Nhiệt Động Lực Học<br>Bề Mặt Phân Chia Pha</div>
+    <div class="sb-su">Toàn tập · Cao học KTHH</div>
+  </div>
+  <div class="pb">
+    <div class="pb-lb"><span>Tiến độ học tập</span><span id="ppct">0%</span></div>
+    <div class="pb-tr"><div class="pb-fi" id="pfi"></div></div>
+  </div>
+  <nav>
+    <div class="nl">Mở đầu</div>
+    <a class="ni active" href="#s0" onclick="sa(this)"><span class="nn">00</span>Tổng quan &amp; Giới thiệu<span class="ck">✓</span></a>
+    <div class="nl">Cơ bản</div>
+    <a class="ni" href="#s1" onclick="sa(this)"><span class="nn">01</span>Năng lượng &amp; Sức căng bề mặt<span class="ck">✓</span></a>
+    <a class="ni" href="#s2" onclick="sa(this)"><span class="nn">02</span>Nhiệt động học Gibbs<span class="ck">✓</span></a>
+    <div class="nl">Trung cấp</div>
+    <a class="ni" href="#s3" onclick="sa(this)"><span class="nn">03</span>Young–Laplace &amp; Mao dẫn<span class="ck">✓</span></a>
+    <a class="ni" href="#s4" onclick="sa(this)"><span class="nn">04</span>Phương trình Kelvin<span class="ck">✓</span></a>
+    <a class="ni" href="#s5" onclick="sa(this)"><span class="nn">05</span>Hấp phụ — Langmuir, BET<span class="ck">✓</span></a>
+    <div class="nl">Nâng cao — Phần 1</div>
+    <a class="ni" href="#s6" onclick="sa(this)"><span class="nn">06</span>Chất hoạt động bề mặt<span class="ck">✓</span></a>
+    <a class="ni" href="#s7" onclick="sa(this)"><span class="nn">07</span>Góc tiếp xúc &amp; Thấm ướt<span class="ck">✓</span></a>
+    <a class="ni" href="#s8" onclick="sa(this)"><span class="nn">08</span>DLVO &amp; Ứng dụng kỹ thuật<span class="ck">✓</span></a>
+    <div class="nl">Nâng cao — Phần 2</div>
+    <a class="ni" href="#s9" onclick="sa(this)"><span class="nn">09</span>Lý thuyết mầm hạt nhân CNT<span class="ck">✓</span></a>
+    <a class="ni" href="#s10" onclick="sa(this)"><span class="nn">10</span>Hiệu ứng Marangoni<span class="ck">✓</span></a>
+    <a class="ni" href="#s11" onclick="sa(this)"><span class="nn">11</span>Điện động học &amp; Lớp kép<span class="ck">✓</span></a>
+    <a class="ni" href="#s12" onclick="sa(this)"><span class="nn">12</span>Áp suất tách &amp; Màng mỏng<span class="ck">✓</span></a>
+    <a class="ni" href="#s13" onclick="sa(this)"><span class="nn">13</span>Công bám dính &amp; Trải rộng<span class="ck">✓</span></a>
+    <a class="ni" href="#s14" onclick="sa(this)"><span class="nn">14</span>Vi nhũ tương<span class="ck">✓</span></a>
+    <a class="ni" href="#s15" onclick="sa(this)"><span class="nn">15</span>Lưu biến học bề mặt<span class="ck">✓</span></a>
+    <div class="nl">Nâng cao — Phần 3</div>
+    <a class="ni" href="#s16" onclick="sa(this)"><span class="nn">16</span>Động học thấm ướt<span class="ck">✓</span></a>
+    <a class="ni" href="#s17" onclick="sa(this)"><span class="nn">17</span>Điện mao dẫn &amp; EWOD<span class="ck">✓</span></a>
+    <a class="ni" href="#s18" onclick="sa(this)"><span class="nn">18</span>Màng đơn phân tử Langmuir<span class="ck">✓</span></a>
+    <a class="ni" href="#s19" onclick="sa(this)"><span class="nn">19</span>Polymer tại bề mặt<span class="ck">✓</span></a>
+    <a class="ni" href="#s20" onclick="sa(this)"><span class="nn">20</span>Hấp phụ cạnh tranh &amp; Nhiệt<span class="ck">✓</span></a>
+    <a class="ni" href="#s21" onclick="sa(this)"><span class="nn">21</span>Hạt nhân phi cổ điển<span class="ck">✓</span></a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main id="mn">
+  <div class="tb">
+    <span class="bc">KTHH · Cao học</span><span>›</span>
+    <span class="ct" id="tcap">Tổng quan &amp; Giới thiệu</span>
+  </div>
+
+  <div class="hero">
+    <div class="htag">Module tự học toàn tập · Từ cơ bản đến biên giới nghiên cứu</div>
+    <h1 class="httl">Nhiệt Động Lực Học<br><em>Bề Mặt Phân Chia Pha</em></h1>
+    <p class="hdsc">22 chương hệ thống, đầy đủ từ năng lượng bề mặt đến lý thuyết mầm hạt nhân phi cổ điển, EWOD, polymer brush và spinodal decomposition — dành cho học viên cao học ngành kỹ thuật hóa học.</p>
+    <div class="hst">
+      <div><div class="num">22</div><div class="lb">Chương học</div></div>
+      <div><div class="num">80+</div><div class="lb">Phương trình</div></div>
+      <div><div class="num">19</div><div class="lb">Bài quiz</div></div>
+      <div><div class="num">12</div><div class="lb">Máy tính tương tác</div></div>
+    </div>
+  </div>
+
+  <div class="ca">
+
+<!-- ══ S0: TỔNG QUAN ══ -->
+<section class="sc" id="s0">
+  <div class="stg tl">Chương 00</div>
+  <h2 class="stt">Tổng quan &amp; Giới thiệu</h2>
+  <div class="ssu">Tầm quan trọng của bề mặt phân chia pha trong kỹ thuật hóa học</div>
+  <p>Phần lớn các quá trình công nghiệp quan trọng xảy ra tại <strong>ranh giới giữa các pha</strong>. Khi diện tích bề mặt lớn so với thể tích (hạt nano, bọt, màng mỏng), các hiện tượng bề mặt trở thành yếu tố quyết định hành vi của hệ.</p>
+  <div class="g3">
+    <div class="cd tl"><div class="clb">Lỏng–Khí</div><p style="font-size:13px;margin:0">Bay hơi, ngưng tụ, hấp thụ khí, cột chưng cất, bọt khí lò phản ứng.</p></div>
+    <div class="cd tl"><div class="clb">Lỏng–Lỏng</div><p style="font-size:13px;margin:0">Nhũ tương, chiết lỏng–lỏng, vi nhũ tương, phân tách pha hữu cơ.</p></div>
+    <div class="cd tl"><div class="clb">Rắn–Lỏng/Khí</div><p style="font-size:13px;margin:0">Xúc tác dị thể, hấp phụ, kết tinh, màng lọc, sơn phủ bề mặt.</p></div>
+  </div>
+  <h3 class="sh">Tại sao phân tử bề mặt có năng lượng cao hơn?</h3>
+  <p>Phân tử trong lòng pha bị bao quanh hoàn toàn — lực cân bằng. Phân tử tại bề mặt <strong>thiếu liên kết một phía</strong>, do đó mang năng lượng dư (excess energy) — nguồn gốc của mọi hiện tượng bề mặt.</p>
+  <div class="dcw">
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%">
+      <defs>
+        <radialGradient id="rg1" cx="50%" cy="40%"><stop offset="0%" stop-color="#2ec4d4"/><stop offset="100%" stop-color="#0fa3b1" stop-opacity=".6"/></radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="40%"><stop offset="0%" stop-color="#f5d87a"/><stop offset="100%" stop-color="#e8b84b" stop-opacity=".6"/></radialGradient>
+      </defs>
+      <rect x="10" y="10" width="740" height="120" rx="8" fill="rgba(15,163,177,.07)" stroke="rgba(15,163,177,.2)" stroke-width=".8"/>
+      <text x="20" y="28" fill="#0fa3b1" font-size="10" font-family="Inter,sans-serif" letter-spacing=".08em">PHA LỎNG</text>
+      <rect x="10" y="138" width="740" height="52" rx="8" fill="rgba(232,184,75,.05)" stroke="rgba(232,184,75,.15)" stroke-width=".8"/>
+      <text x="20" y="156" fill="#e8b84b" font-size="10" font-family="Inter,sans-serif" letter-spacing=".08em">PHA KHÍ</text>
+      <line x1="10" y1="133" x2="750" y2="133" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="6 4"/>
+      <text x="620" y="130" fill="rgba(255,255,255,.3)" font-size="9.5" font-family="Inter,sans-serif">bề mặt phân chia pha</text>
+      <g style="animation:fl1 3s ease-in-out infinite"><circle cx="80" cy="78" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl2 3.4s ease-in-out infinite"><circle cx="148" cy="55" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl3 3.8s ease-in-out infinite .4s"><circle cx="218" cy="80" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl1 3.1s ease-in-out infinite .2s"><circle cx="288" cy="57" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl2 2.9s ease-in-out infinite .6s"><circle cx="358" cy="80" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl3 3.6s ease-in-out infinite .8s"><circle cx="428" cy="56" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl1 3.3s ease-in-out infinite .1s"><circle cx="498" cy="79" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl2 4s ease-in-out infinite .3s"><circle cx="568" cy="57" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl3 2.8s ease-in-out infinite .5s"><circle cx="638" cy="80" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl1 3.5s ease-in-out infinite"><circle cx="708" cy="58" r="11" fill="url(#rg1)" opacity=".9"/></g>
+      <g style="animation:fl2 2.6s ease-in-out infinite"><circle cx="114" cy="115" r="11" fill="url(#rg2)"/></g>
+      <g style="animation:fl3 3s ease-in-out infinite .3s"><circle cx="244" cy="113" r="11" fill="url(#rg2)"/></g>
+      <g style="animation:fl1 2.9s ease-in-out infinite .6s"><circle cx="374" cy="115" r="11" fill="url(#rg2)"/></g>
+      <g style="animation:fl2 3.2s ease-in-out infinite .2s"><circle cx="504" cy="113" r="11" fill="url(#rg2)"/></g>
+      <g style="animation:fl3 2.7s ease-in-out infinite .5s"><circle cx="634" cy="115" r="11" fill="url(#rg2)"/></g>
+      <circle cx="28" cy="192" r="5" fill="url(#rg1)"/>
+      <text x="38" y="196" fill="#8a9ab5" font-size="10.5" font-family="Inter,sans-serif">Phân tử trong lòng pha (năng lượng thấp)</text>
+      <circle cx="300" cy="192" r="5" fill="url(#rg2)"/>
+      <text x="310" y="196" fill="#8a9ab5" font-size="10.5" font-family="Inter,sans-serif">Phân tử bề mặt (năng lượng cao hơn)</text>
+    </svg>
+  </div>
+  <div class="al"><strong>Ý nghĩa cốt lõi:</strong> Năng lượng dư của phân tử bề mặt là nguồn gốc của sức căng bề mặt, hấp phụ, thấm ướt, tạo mầm và mọi hiện tượng bề mặt trong module này.</div>
+  <h3 class="sh">Bản đồ kiến thức toàn module</h3>
+  <div class="pills">
+    <span>🔹 Sức căng bề mặt γ</span><span>🔹 Gibbs dividing surface</span><span>🔹 Thặng dư bề mặt Γ</span>
+    <span>🔹 Young–Laplace</span><span>🔹 Mao dẫn Jurin</span><span>🔹 Phương trình Kelvin</span>
+    <span>🔹 Langmuir / BET</span><span>🔹 Freundlich</span><span>🔹 CMC &amp; micelle</span>
+    <span>🔹 Góc tiếp xúc Young</span><span>🔹 Wenzel &amp; Cassie–Baxter</span><span>🔹 DLVO</span>
+    <span>🔹 CNT Nucleation</span><span>🔹 Marangoni</span><span>🔹 EDL &amp; ζ-potential</span>
+    <span>🔹 Disjoining pressure Π(h)</span><span>🔹 Dupré W_A</span><span>🔹 HLB &amp; Vi nhũ tương</span>
+    <span>🔹 Gibbs elasticity</span><span>🔹 Cox–Voinov</span><span>🔹 EWOD Lippmann</span>
+    <span>🔹 Màng Langmuir LB</span><span>🔹 Alexander–de Gennes brush</span><span>🔹 IAS &amp; q_st</span>
+    <span>🔹 Two-step nucleation</span><span>🔹 Cahn–Hilliard spinodal</span>
+  </div>
+</section>
+
+<!-- ══ S1: SỨC CĂNG BỀ MẶT ══ -->
+<section class="sc" id="s1">
+  <div class="stg tl">Chương 01</div>
+  <h2 class="stt">Năng lượng &amp; Sức căng bề mặt</h2>
+  <div class="ssu">Định nghĩa nhiệt động, đơn vị, phương pháp đo và sự phụ thuộc nhiệt độ</div>
+  <p>Để tạo ra một đơn vị diện tích bề mặt mới, cần thực hiện công chống lại lực hút phân tử. Lượng công này trên một đơn vị diện tích chính là <strong>sức căng bề mặt</strong> γ.</p>
+  <div class="eq">
+    <div class="eql">Eq. 1.1</div>
+    $$\gamma = \left(\frac{\partial G}{\partial A}\right)_{T,P,n_i} = \left(\frac{\partial U}{\partial A}\right)_{S,V,n_i} \quad\left[\frac{J}{m^2}=\frac{N}{m}\right]$$
+    <div class="eqd">Hai định nghĩa tương đương: nhiệt động (năng lượng bề mặt) và cơ học (lực/chiều dài)</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 1.2 — Eötvös</div>
+    $$\gamma = \gamma_0\!\left(1-\frac{T}{T_c}\right)^{n},\;n\approx1.22 \qquad;\qquad \gamma V_m^{2/3}=k(T_c-T-6)$$
+    <div class="eqd">k ≈ 2.1×10⁻⁷ J·K⁻¹·mol⁻²/³; γ → 0 tại nhiệt độ tới hạn T_c</div>
+  </div>
+  <h3 class="sh">Giá trị điển hình</h3>
+  <table class="dt">
+    <thead><tr><th>Hệ thống</th><th>γ (mN/m)</th><th>T (°C)</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td>Nước / không khí</td><td class="ht">72.8</td><td>20</td><td>Tham chiếu phổ biến nhất</td></tr>
+      <tr><td>Nước / không khí</td><td>58.9</td><td>100</td><td>Giảm theo T</td></tr>
+      <tr><td>Ethanol / không khí</td><td>22.4</td><td>20</td><td>Chất lỏng hữu cơ</td></tr>
+      <tr><td>n-Hexane / không khí</td><td>18.4</td><td>20</td><td>Hydrocarbon mạch thẳng</td></tr>
+      <tr><td>Thủy ngân / không khí</td><td class="hg">485</td><td>20</td><td>Kim loại lỏng — γ rất cao</td></tr>
+      <tr><td>Nước / n-octane</td><td>51.2</td><td>20</td><td>Bề mặt lỏng–lỏng</td></tr>
+    </tbody>
+  </table>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 01</div><div class="qb">
+    <div class="qq">Đơn vị SI của sức căng bề mặt γ là gì và tại sao N/m = J/m²?</div>
+    <div class="qo-wrap" id="q1-opts">
+      <div class="qo" onclick="CQ('q1',this,false)"><span class="k">A</span>Pa·m — vì γ là áp suất nhân diện tích</div>
+      <div class="qo" onclick="CQ('q1',this,true)"><span class="k">B</span>N/m = J/m² — lực/chiều dài tương đương năng lượng/diện tích vì 1 J = 1 N·m</div>
+      <div class="qo" onclick="CQ('q1',this,false)"><span class="k">C</span>kg/s² — đơn vị SI duy nhất đúng</div>
+      <div class="qo" onclick="CQ('q1',this,false)"><span class="k">D</span>W/m² — vì bề mặt mang năng lượng</div>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+    <button class="qnx" id="q1-next" onclick="SN('s2')">Tiếp: Nhiệt động học Gibbs →</button>
+  </div></div>
+</section>
+
+<!-- ══ S2: GIBBS ══ -->
+<section class="sc" id="s2">
+  <div class="stg tl">Chương 02</div>
+  <h2 class="stt">Nhiệt động học Gibbs của bề mặt</h2>
+  <div class="ssu">Mặt phân chia Gibbs, lượng thặng dư Γ và phương trình hấp phụ Gibbs</div>
+  <p>Gibbs đưa ra <strong>mặt phân chia toán học</strong> (dividing surface σ) thay thế vùng chuyển tiếp thực. Bất kỳ lượng nào không quy về pha α hay β được gán cho mặt σ — gọi là <em>lượng thặng dư bề mặt</em>.</p>
+  <div class="eq">
+    <div class="eql">Eq. 2.1 — Thặng dư bề mặt</div>
+    $$\Gamma_i = \frac{n_i^\sigma}{A} = \frac{n_i - n_i^\alpha - n_i^\beta}{A} \quad [\text{mol/m}^2]$$
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 2.2 — Gibbs–Duhem bề mặt</div>
+    $$dU = TdS - PdV + \gamma\,dA + \sum_i\mu_i\,dn_i \;\Rightarrow\; d\gamma = -S^\sigma dT - \sum_i\Gamma_i\,d\mu_i$$
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 2.3 — Gibbs Adsorption Isotherm</div>
+    $$\Gamma_2 = -\frac{1}{RT}\frac{d\gamma}{d\ln a_2} \approx -\frac{c_2}{RT}\frac{d\gamma}{dc_2}$$
+    <div class="eqd">Γ₂ &gt; 0: hấp phụ dương (surfactant, γ giảm); Γ₂ &lt; 0: hấp phụ âm (NaCl, γ tăng). A_mol = 1/(Γ₂·Nₐ)</div>
+  </div>
+  <!-- CALC: Gibbs -->
+  <div class="cp"><div class="ch"><div class="ci">⚗</div><div><div class="ctt">Máy tính Hấp phụ Gibbs</div><div class="cds">Tính Γ từ dγ/d(ln c) thực nghiệm</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>dγ/d(ln c) (mN/m)</label><input type="range" min="-30" max="-1" value="-8.5" step=".5" id="gb-sl" oninput="uGb()"><span class="vl2" id="gb-slv">−8.5</span></div>
+      <div class="cr"><label>T (°C)</label><input type="range" min="0" max="80" value="25" id="gb-T" oninput="uGb()"><span class="vl2" id="gb-Tv">25 °C</span></div>
+      <div class="rr"><span class="rl">Γ =</span><span class="rv" id="gb-r">3.43</span><span class="ru">×10⁻⁶ mol/m²</span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">A_mol: <span id="gb-a" style="color:var(--gd)">0.49</span> nm²</span></div>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 02</div><div class="qb">
+    <div class="qq">NaCl trong nước làm <em>tăng</em> sức căng bề mặt. Theo phương trình Gibbs, lượng thặng dư Γ(NaCl) là:</div>
+    <div class="qo-wrap" id="q2-opts">
+      <div class="qo" onclick="CQ('q2',this,false)"><span class="k">A</span>Γ &gt; 0: NaCl bị hút vào bề mặt</div>
+      <div class="qo" onclick="CQ('q2',this,true)"><span class="k">B</span>Γ &lt; 0: NaCl bị đẩy khỏi bề mặt — nồng độ bề mặt thấp hơn trong lòng dung dịch</div>
+      <div class="qo" onclick="CQ('q2',this,false)"><span class="k">C</span>Γ = 0: muối không ảnh hưởng đến bề mặt</div>
+      <div class="qo" onclick="CQ('q2',this,false)"><span class="k">D</span>Không xác định vì NaCl là chất điện ly</div>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+    <button class="qnx" id="q2-next" onclick="SN('s3')">Tiếp: Young–Laplace →</button>
+  </div></div>
+</section>
+
+<!-- ══ S3: YOUNG-LAPLACE ══ -->
+<section class="sc" id="s3">
+  <div class="stg vl">Chương 03</div>
+  <h2 class="stt">Phương trình Young–Laplace &amp; Mao dẫn</h2>
+  <div class="ssu">Áp suất dư qua bề mặt cong, phương trình Jurin và ứng dụng</div>
+  <p>Bề mặt cong tạo ra <strong>chênh lệch áp suất</strong> giữa hai phía. Đây là cơ sở của mao dẫn, bong bóng, giọt nước và nhiều hiện tượng quan trọng.</p>
+  <div class="eq">
+    <div class="eql">Eq. 3.1 — Young–Laplace</div>
+    $$\Delta P = \gamma\!\left(\frac{1}{R_1}+\frac{1}{R_2}\right)\;\Rightarrow\;\begin{cases}\text{Giọt cầu:}&\Delta P=2\gamma/R\\\text{Bong bóng xà phòng:}&\Delta P=4\gamma/R\\\text{Hình trụ:}&\Delta P=\gamma/R\end{cases}$$
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 3.2 — Jurin (Mao dẫn)</div>
+    $$h = \frac{2\gamma\cos\theta}{\rho g r}$$
+    <div class="eqd">ρ: khối lượng riêng [kg/m³]; g = 9.81 m/s²; r: bán kính ống; θ: góc tiếp xúc</div>
+  </div>
+  <!-- CALC: YL -->
+  <div class="cp"><div class="ch"><div class="ci">💧</div><div><div class="ctt">Máy tính Young–Laplace &amp; Mao dẫn</div><div class="cds">Nước ρ = 998 kg/m³</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>Bán kính R (μm)</label><input type="range" min="1" max="500" value="100" id="yl-r" oninput="uYL()"><span class="vl2" id="yl-rv">100 μm</span></div>
+      <div class="cr"><label>γ (mN/m)</label><input type="range" min="20" max="80" value="72" id="yl-g" oninput="uYL()"><span class="vl2" id="yl-gv">72 mN/m</span></div>
+      <div class="cr"><label>Góc tiếp xúc θ (°)</label><input type="range" min="0" max="89" value="20" id="yl-t" oninput="uYL()"><span class="vl2" id="yl-tv">20°</span></div>
+      <div class="rr"><span class="rl">ΔP (giọt) =</span><span class="rv" id="yl-dp">1440</span><span class="ru">Pa</span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">h mao dẫn: <span id="yl-h" style="color:var(--gd)">13.8</span> cm</span></div>
+    </div>
+  </div>
+  <div class="al info"><strong>Ứng dụng:</strong> Xylem cây cao đường kính ~25 μm; áp suất mao dẫn âm đến vài trăm kPa giúp đưa nước lên hàng chục mét.</div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 03</div><div class="qb">
+    <div class="qq">Bong bóng xà phòng R = 2 cm, γ = 25 mN/m. Áp suất dư bên trong bằng bao nhiêu?</div>
+    <div class="qo-wrap" id="q3-opts">
+      <div class="qo" onclick="CQ('q3',this,false)"><span class="k">A</span>ΔP = 2γ/R = 2.5 Pa (một bề mặt)</div>
+      <div class="qo" onclick="CQ('q3',this,true)"><span class="k">B</span>ΔP = 4γ/R = 5 Pa (hai bề mặt màng xà phòng)</div>
+      <div class="qo" onclick="CQ('q3',this,false)"><span class="k">C</span>ΔP = γ/R = 1.25 Pa (hình trụ)</div>
+      <div class="qo" onclick="CQ('q3',this,false)"><span class="k">D</span>ΔP = 6γ/R = 7.5 Pa</div>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+    <button class="qnx" id="q3-next" onclick="SN('s4')">Tiếp: Kelvin →</button>
+  </div></div>
+</section>
+
+<!-- ══ S4: KELVIN ══ -->
+<section class="sc" id="s4">
+  <div class="stg vl">Chương 04</div>
+  <h2 class="stt">Phương trình Kelvin</h2>
+  <div class="ssu">Áp suất hơi từ bề mặt cong, Ostwald ripening và mao dẫn ngưng tụ</div>
+  <p>Bề mặt cong làm thay đổi <strong>áp suất hơi</strong> của chất lỏng. Hạt nhỏ bay hơi nhanh hơn hạt lớn — cơ sở của Ostwald ripening và nhiều ứng dụng nano.</p>
+  <div class="eq">
+    <div class="eql">Eq. 4.1 — Kelvin</div>
+    $$\ln\frac{P_r}{P_\infty} = \frac{2\gamma V_m}{rRT} \qquad;\qquad \frac{S_r}{S_\infty}\approx\exp\!\left(\frac{2\gamma V_m}{rRT}\right)$$
+    <div class="eqd">P_r: áp suất hơi bề mặt cầu bán kính r; V_m: thể tích mol [m³/mol]; S_r: độ hòa tan</div>
+  </div>
+  <div class="g2">
+    <div class="cd tl"><div class="clb">Giọt nhỏ (r nhỏ)</div><p style="font-size:13px;margin:0">P_r &gt; P∞ → bay hơi nhanh → hạt nhỏ teo lại (Ostwald ripening)</p></div>
+    <div class="cd gd"><div class="clb">Bề mặt lõm (r &lt; 0)</div><p style="font-size:13px;margin:0">P_r &lt; P∞ → ngưng tụ dễ hơn → mao dẫn ngưng tụ trong mao quản</p></div>
+  </div>
+  <!-- CALC: Kelvin -->
+  <div class="cp"><div class="ch"><div class="ci">🔬</div><div><div class="ctt">Máy tính Kelvin (giọt nước)</div><div class="cds">V_m(H₂O) = 18×10⁻⁶ m³/mol</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>r (nm)</label><input type="range" min="1" max="100" value="10" id="kv-r" oninput="uKv()"><span class="vl2" id="kv-rv">10 nm</span></div>
+      <div class="cr"><label>γ (mN/m)</label><input type="range" min="20" max="80" value="72" id="kv-g" oninput="uKv()"><span class="vl2" id="kv-gv">72 mN/m</span></div>
+      <div class="cr"><label>T (°C)</label><input type="range" min="0" max="100" value="25" id="kv-t" oninput="uKv()"><span class="vl2" id="kv-tv">25 °C</span></div>
+      <div class="rr"><span class="rl">P_r/P∞ =</span><span class="rv" id="kv-res">1.109</span><span class="ru">lần</span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">Tăng: <span id="kv-pct" style="color:var(--gd)">10.9</span>%</span></div>
+      <canvas id="kv-chart" class="cc" height="190"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 04</div><div class="qb">
+    <div class="qq">Trong Ostwald ripening của nhũ tương, phân bố kích thước hạt thay đổi theo hướng nào?</div>
+    <div class="qo-wrap" id="q4-opts">
+      <div class="qo" onclick="CQ('q4',this,false)"><span class="k">A</span>Hạt nhỏ lớn lên, hạt lớn teo lại — hệ đồng đều hơn</div>
+      <div class="qo" onclick="CQ('q4',this,true)"><span class="k">B</span>Hạt lớn phát triển, hạt nhỏ biến mất — phân bố dịch về kích thước lớn hơn</div>
+      <div class="qo" onclick="CQ('q4',this,false)"><span class="k">C</span>Không thay đổi vì hệ đã đạt cân bằng</div>
+      <div class="qo" onclick="CQ('q4',this,false)"><span class="k">D</span>Tất cả hạt phát triển đều nhau</div>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+    <button class="qnx" id="q4-next" onclick="SN('s5')">Tiếp: Hấp phụ →</button>
+  </div></div>
+</section>
+
+<!-- ══ S5: HẤP PHỤ ══ -->
+<section class="sc" id="s5">
+  <div class="stg vl">Chương 05</div>
+  <h2 class="stt">Hấp phụ bề mặt</h2>
+  <div class="ssu">Langmuir, BET, Freundlich — đẳng nhiệt hấp phụ và phân tích diện tích S_BET</div>
+  <p>Hấp phụ là tích lũy phân tử từ pha khí/lỏng lên bề mặt rắn/lỏng. Là cơ sở của xúc tác dị thể, xử lý nước, và phân tích bề mặt.</p>
+  <div class="g2">
+    <div class="cd tl"><div class="clb">Physisorption</div><p style="font-size:13px;margin:0">Van der Waals; ΔH ≈ 5–40 kJ/mol; đa lớp; thuận nghịch hoàn toàn.</p></div>
+    <div class="cd gd"><div class="clb">Chemisorption</div><p style="font-size:13px;margin:0">Liên kết hóa học; ΔH ≈ 40–800 kJ/mol; đơn lớp; chọn lọc cao.</p></div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 5.1 — Langmuir</div>
+    $$\theta = \frac{K_{ads}P}{1+K_{ads}P} \;\Leftrightarrow\; \frac{P}{q}=\frac{1}{K_{ads}q_{max}}+\frac{P}{q_{max}}$$
+    <div class="eqd">Giả định: đơn lớp, đồng nhất, các vị trí hấp phụ độc lập nhau</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 5.2 — BET</div>
+    $$\frac{P/P_0}{V(1-P/P_0)}=\frac{1}{V_mC}+\frac{C-1}{V_mC}\cdot\frac{P}{P_0}$$
+    <div class="eqd">V_m: thể tích lớp đơn phân; C = exp[(E₁−E_L)/RT]; Cơ sở đo S_BET bằng N₂ ở 77 K</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 5.3 — Freundlich</div>
+    $$q = K_F C^{1/n} \;\Leftrightarrow\; \log q = \log K_F + \tfrac{1}{n}\log C$$
+    <div class="eqd">Mô hình thực nghiệm cho bề mặt không đồng nhất; 0 &lt; 1/n &lt; 1 → hấp phụ thuận lợi</div>
+  </div>
+  <!-- CALC: Langmuir -->
+  <div class="cp"><div class="ch"><div class="ci">📈</div><div><div class="ctt">Đồ thị Langmuir tương tác</div><div class="cds">So sánh Langmuir và Freundlich</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>K_ads (×10⁻³ Pa⁻¹)</label><input type="range" min="1" max="50" value="10" id="la-k" oninput="uLa()"><span class="vl2" id="la-kv">10</span></div>
+      <div class="cr"><label>q_max (mmol/g)</label><input type="range" min=".5" max="5" value="2" step=".1" id="la-q" oninput="uLa()"><span class="vl2" id="la-qv">2.0</span></div>
+      <canvas id="la-chart" class="cc" height="200"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 05</div><div class="qb">
+    <div class="qq">Khác biệt cơ bản nhất giữa mô hình Langmuir và BET là gì?</div>
+    <div class="qo-wrap" id="q5-opts">
+      <div class="qo" onclick="CQ('q5',this,false)"><span class="k">A</span>Langmuir cho chất khí, BET chỉ cho chất lỏng</div>
+      <div class="qo" onclick="CQ('q5',this,true)"><span class="k">B</span>Langmuir: đơn lớp trên bề mặt đồng nhất; BET: đa lớp — cơ sở đo S_BET</div>
+      <div class="qo" onclick="CQ('q5',this,false)"><span class="k">C</span>BET có hằng số K phụ thuộc áp suất, Langmuir thì không</div>
+      <div class="qo" onclick="CQ('q5',this,false)"><span class="k">D</span>Freundlich là dạng đặc biệt của Langmuir</div>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+    <button class="qnx" id="q5-next" onclick="SN('s6')">Tiếp: Surfactant →</button>
+  </div></div>
+</section>
+
+<!-- ══ S6: SURFACTANT (no quiz) ══ -->
+<section class="sc" id="s6">
+  <div class="stg gd">Chương 06</div>
+  <h2 class="stt">Chất hoạt động bề mặt</h2>
+  <div class="ssu">Cấu trúc lưỡng tính, CMC, micelle, HLB và hệ nhũ tương</div>
+  <p>Surfactant là phân tử lưỡng tính (amphiphilic): đầu ưa nước + đuôi kỵ nước. Tập trung tại bề mặt phân chia pha, làm giảm mạnh γ và tạo cấu trúc tự tổ chức.</p>
+  <table class="dt">
+    <thead><tr><th>Loại</th><th>Đầu phân cực</th><th>Ví dụ</th><th>Ứng dụng</th></tr></thead>
+    <tbody>
+      <tr><td>Anion</td><td>SO₄⁻, COO⁻</td><td>SDS, xà phòng natri</td><td>Tẩy rửa, nhũ hóa</td></tr>
+      <tr><td>Cation</td><td>N⁺(CH₃)₃</td><td>CTAB</td><td>Diệt khuẩn, EOR</td></tr>
+      <tr><td>Lưỡng tính</td><td>NH₃⁺/COO⁻</td><td>Betaine, CHAPS</td><td>Dược phẩm, mỹ phẩm</td></tr>
+      <tr><td>Không ion</td><td>–O–, polyether</td><td>Tween 80, Span 20</td><td>Thực phẩm (ít độc)</td></tr>
+    </tbody>
+  </table>
+  <div class="eq">
+    <div class="eql">Eq. 6.1 — HLB (Griffin)</div>
+    $$\text{HLB} = 20\times\frac{M_{\text{ưa nước}}}{M_{\text{phân tử}}} \;\Rightarrow\;\begin{cases}\text{HLB }3{-}6:&\text{W/O}\\\text{HLB }8{-}16:&\text{O/W}\\\text{HLB }16{-}20:&\text{tẩy rửa}\end{cases}$$
+  </div>
+  <div class="al"><strong>EOR:</strong> Surfactant bơm vào vỉa dầu giảm γ từ ~50 mN/m xuống 0.001–0.1 mN/m (ultra-low IFT) → hệ số thu hồi dầu tăng đáng kể.</div>
+</section>
+
+<!-- ══ S7: GÓC TIẾP XÚC ══ -->
+<section class="sc" id="s7">
+  <div class="stg gd">Chương 07</div>
+  <h2 class="stt">Góc tiếp xúc &amp; Độ thấm ướt</h2>
+  <div class="ssu">Phương trình Young, Wenzel, Cassie–Baxter và bề mặt siêu kỵ nước</div>
+  <div class="dcw">
+    <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%">
+      <defs><radialGradient id="dg" cx="40%" cy="30%"><stop offset="0%" stop-color="rgba(15,163,177,.8)"/><stop offset="100%" stop-color="rgba(8,80,120,.9)"/></radialGradient></defs>
+      <rect x="20" y="140" width="720" height="16" rx="2" fill="rgba(100,140,200,.12)" stroke="rgba(100,140,200,.25)" stroke-width=".5"/>
+      <text x="380" y="170" text-anchor="middle" fill="#5a6e8a" font-size="10" font-family="Inter,sans-serif">Bề mặt rắn</text>
+      <path d="M75,140 Q192,90 305,140 Z" fill="url(#dg)" opacity=".85"/>
+      <path d="M75,140 Q192,90 305,140" fill="none" stroke="#2ec4d4" stroke-width="1.5"/>
+      <line x1="75" y1="140" x2="53" y2="107" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="43" y="101" fill="#e8b84b" font-size="11" font-family="Inter,sans-serif">θ≈15°</text>
+      <text x="190" y="175" text-anchor="middle" fill="#0fa3b1" font-size="10" font-family="Inter,sans-serif">Ưa nước mạnh</text>
+      <path d="M320,140 A72,72 0 0,1 464,140 Z" fill="url(#dg)" opacity=".85"/>
+      <path d="M320,140 A72,72 0 0,1 464,140" fill="none" stroke="#2ec4d4" stroke-width="1.5"/>
+      <line x1="320" y1="140" x2="297" y2="114" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="287" y="108" fill="#e8b84b" font-size="11" font-family="Inter,sans-serif">θ=90°</text>
+      <text x="392" y="175" text-anchor="middle" fill="#8a9ab5" font-size="10" font-family="Inter,sans-serif">Trung tính</text>
+      <path d="M510,140 A26,26 0 1,1 705,140 Z" fill="url(#dg)" opacity=".85"/>
+      <path d="M510,140 A26,26 0 1,1 705,140" fill="none" stroke="#2ec4d4" stroke-width="1.5"/>
+      <line x1="510" y1="140" x2="485" y2="130" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="475" y="124" fill="#e8b84b" font-size="11" font-family="Inter,sans-serif">θ≈150°</text>
+      <text x="607" y="175" text-anchor="middle" fill="#e8b84b" font-size="10" font-family="Inter,sans-serif">Siêu kỵ nước</text>
+    </svg>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 7.1 — Young (1805)</div>
+    $$\cos\theta_Y = \frac{\gamma_{SG}-\gamma_{SL}}{\gamma_{LG}}$$
+  </div>
+  <div class="g2">
+    <div class="cd gd"><div class="clb">Wenzel (1936)</div><p style="font-size:16px;text-align:center;color:var(--gd);font-family:'Crimson Pro',serif;margin:6px 0">cosθ_W = r·cosθ_Y</p><p style="font-size:12px;color:var(--txd);margin:0">r &gt; 1: độ nhám khuếch đại tính chất ưa/kỵ nước</p></div>
+    <div class="cd gd"><div class="clb">Cassie–Baxter (1944)</div><p style="font-size:16px;text-align:center;color:var(--gd);font-family:'Crimson Pro',serif;margin:6px 0">cosθ_CB = f₁cosθ_Y − f₂</p><p style="font-size:12px;color:var(--txd);margin:0">f₁: phần rắn; f₂=1−f₁: không khí — hiệu ứng hoa sen</p></div>
+  </div>
+  <!-- CALC: Contact Angle -->
+  <div class="cp"><div class="ch"><div class="ci">🌊</div><div><div class="ctt">Máy tính Góc tiếp xúc</div><div class="cds">Young, Wenzel và Cassie–Baxter</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>θ_Young (°)</label><input type="range" min="0" max="180" value="110" id="ca-y" oninput="uCA()"><span class="vl2" id="ca-yv">110°</span></div>
+      <div class="cr"><label>Hệ số nhám r (Wenzel)</label><input type="range" min="1" max="3" value="1.8" step=".05" id="ca-r" oninput="uCA()"><span class="vl2" id="ca-rv">1.80</span></div>
+      <div class="cr"><label>Phân số rắn f₁ (Cassie)</label><input type="range" min=".05" max=".8" value=".2" step=".01" id="ca-f" oninput="uCA()"><span class="vl2" id="ca-fv">0.20</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:7px;">
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">Young</span><span class="rv" id="ca-ry">110°</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">Wenzel</span><span class="rv" id="ca-rw">145°</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">Cassie–Baxter</span><span class="rv" id="ca-rc">158°</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 07</div><div class="qb">
+    <div class="qq">Lá sen (θ &gt; 150°, tự làm sạch) — cơ chế nhiệt động học chính là:</div>
+    <div class="qo-wrap" id="q7-opts">
+      <div class="qo" onclick="CQ('q7',this,false)"><span class="k">A</span>Wenzel: độ nhám tăng θ theo chiều ưa nước</div>
+      <div class="qo" onclick="CQ('q7',this,true)"><span class="k">B</span>Cassie–Baxter: vi cấu trúc nhám giữ bọt khí, giọt nước nằm trên "đệm không khí"</div>
+      <div class="qo" onclick="CQ('q7',this,false)"><span class="k">C</span>Young thuần túy: vật liệu bề mặt có γ_SG cực lớn</div>
+      <div class="qo" onclick="CQ('q7',this,false)"><span class="k">D</span>Kelvin: áp suất hơi cao đẩy nước ra</div>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+    <button class="qnx" id="q7-next" onclick="SN('s8')">Tiếp: DLVO →</button>
+  </div></div>
+</section>
+
+<!-- ══ S8: DLVO (no quiz) ══ -->
+<section class="sc" id="s8">
+  <div class="stg gd">Chương 08</div>
+  <h2 class="stt">DLVO &amp; Ứng dụng kỹ thuật</h2>
+  <div class="ssu">Lý thuyết ổn định keo, nhũ tương và bảng ứng dụng tổng hợp</div>
+  <p>Lý thuyết DLVO (Derjaguin–Landau–Verwey–Overbeek) mô tả ổn định keo qua cân bằng lực đẩy điện (EDL) và lực hút Van der Waals:</p>
+  <div class="eq">
+    <div class="eql">Eq. 8.1 — DLVO</div>
+    $$V_T = V_{EDL} + V_{VdW} = \frac{64\pi r n_0 k_BT}{\kappa^2}\tanh^2\!\left(\frac{ze\psi_0}{4k_BT}\right)e^{-\kappa h} - \frac{A_H r}{12h}$$
+    <div class="eqd">κ⁻¹: chiều dài Debye; A_H: hằng số Hamaker; h: khoảng cách hai hạt</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 8.2 — Năng lượng tạo nhũ</div>
+    $$\Delta G_{em} = \gamma_{O/W}\Delta A - T\Delta S_{mix} > 0 \;\Rightarrow\; \text{Nhũ tương bền động học, không bền nhiệt động}$$
+  </div>
+  <table class="dt">
+    <thead><tr><th>Lĩnh vực</th><th>Hiện tượng bề mặt</th><th>Thông số thiết kế</th><th>Mục tiêu</th></tr></thead>
+    <tbody>
+      <tr><td><strong>EOR (Dầu khí)</strong></td><td>γ dầu/nước, θ</td><td>CMC, HLB</td><td>Hệ số thu hồi ↑</td></tr>
+      <tr><td><strong>Nano dược phẩm</strong></td><td>Kelvin, DLVO</td><td>r hạt, ζ</td><td>Sinh khả dụng ↑</td></tr>
+      <tr><td><strong>Màng lọc</strong></td><td>Thấm ướt, fouling</td><td>θ bề mặt màng</td><td>Chống bám bẩn ↑</td></tr>
+      <tr><td><strong>Pin PEMFC</strong></td><td>Thấm ướt GDL</td><td>θ_GDL, P_mao dẫn</td><td>Quản lý nước ↑</td></tr>
+      <tr><td><strong>Xúc tác dị thể</strong></td><td>Langmuir, BET</td><td>S_BET, E_ads</td><td>Hoạt tính &amp; chọn lọc ↑</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ S9: CNT ══ -->
+<section class="sc" id="s9">
+  <div class="stg co">Chương 09</div>
+  <h2 class="stt">Lý thuyết mầm hạt nhân cổ điển (CNT)</h2>
+  <div class="ssu">Classical Nucleation Theory — rào cản năng lượng hình thành pha mới</div>
+  <p>Khi pha mới hình thành (kết tinh, ngưng tụ, sôi), phải vượt qua <strong>rào cản năng lượng tự do</strong> do tạo ra bề mặt phân chia pha mới. CNT định lượng rào cản này qua hai đóng góp cạnh tranh.</p>
+  <div class="g2">
+    <div class="cd tl"><div class="clb">Đóng góp thể tích (âm — có lợi)</div><p style="font-size:16px;text-align:center;color:var(--tll);font-family:'Crimson Pro',serif;margin:6px 0">ΔG_V = −(4/3)πr³ΔGᵥ</p></div>
+    <div class="cd co"><div class="clb">Đóng góp bề mặt (dương — bất lợi)</div><p style="font-size:16px;text-align:center;color:var(--co);font-family:'Crimson Pro',serif;margin:6px 0">ΔG_S = +4πr²γ</p></div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 9.1–9.3</div>
+    $$\Delta G(r) = -\tfrac{4}{3}\pi r^3\Delta G_v + 4\pi r^2\gamma \qquad;\qquad r^* = \frac{2\gamma}{\Delta G_v} = \frac{2\gamma V_m}{RT\ln S}$$
+    $$\Delta G^* = \frac{16\pi\gamma^3}{3(\Delta G_v)^2} \qquad;\qquad J = A\exp\!\left(-\frac{\Delta G^*}{k_BT}\right)$$
+    <div class="eqd">S: tỷ số bão hòa; J [m⁻³s⁻¹]: tốc độ tạo mầm</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 9.4 — Tạo mầm dị thể</div>
+    $$\Delta G^*_{het} = f(\theta)\cdot\Delta G^*_{hom} \qquad;\qquad f(\theta)=\frac{(2+\cos\theta)(1-\cos\theta)^2}{4}\in[0,1]$$
+    <div class="eqd">f → 0 khi θ → 0° (hoàn toàn thấm ướt) → không cần rào cản. Đây là lý do hạt bụi thúc đẩy kết tinh.</div>
+  </div>
+  <!-- CALC: CNT -->
+  <div class="cp"><div class="ch"><div class="ci">⚡</div><div><div class="ctt">Máy tính CNT</div><div class="cds">r*, ΔG* đồng thể &amp; dị thể + đường cong ΔG(r)</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>γ (mN/m)</label><input type="range" min="1" max="80" value="30" id="ct-g" oninput="uCT()"><span class="vl2" id="ct-gv">30 mN/m</span></div>
+      <div class="cr"><label>Tỷ số bão hòa S</label><input type="range" min="1.01" max="5" value="2" step=".01" id="ct-s" oninput="uCT()"><span class="vl2" id="ct-sv">2.00</span></div>
+      <div class="cr"><label>T (°C)</label><input type="range" min="0" max="200" value="25" id="ct-t" oninput="uCT()"><span class="vl2" id="ct-tv">25 °C</span></div>
+      <div class="cr"><label>θ dị thể (°)</label><input type="range" min="0" max="180" value="40" id="ct-th" oninput="uCT()"><span class="vl2" id="ct-thv">40°</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:7px;">
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">r* (nm)</span><span class="rv" id="ct-r">2.8</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">ΔG* đồng thể (k_BT)</span><span class="rv" id="ct-dg">52</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">ΔG* dị thể (k_BT)</span><span class="rv" id="ct-dh">14</span></div>
+      </div>
+      <canvas id="ct-chart" class="cc" height="200"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 09</div><div class="qb">
+    <div class="qq">Tại sao nước siêu sạch có thể làm lạnh đến −40°C mà không đóng băng?</div>
+    <div class="qo-wrap" id="q9-opts">
+      <div class="qo" onclick="CQ('q9',this,false)"><span class="k">A</span>Nước siêu sạch có γ thấp → r* nhỏ → mầm hình thành dễ hơn</div>
+      <div class="qo" onclick="CQ('q9',this,true)"><span class="k">B</span>Không có bụi/vi khuẩn → không có tạo mầm dị thể → chỉ tạo mầm đồng thể với ΔG* rất lớn → cần quá lạnh sâu để J đủ lớn</div>
+      <div class="qo" onclick="CQ('q9',this,false)"><span class="k">C</span>Nước siêu sạch có điểm đông đặc thực sự thấp hơn</div>
+      <div class="qo" onclick="CQ('q9',this,false)"><span class="k">D</span>Tạo mầm đồng thể xảy ra nhanh hơn dị thể</div>
+    </div>
+    <div class="qfb" id="q9-fb"></div>
+    <button class="qnx" id="q9-next" onclick="SN('s10')">Tiếp: Marangoni →</button>
+  </div></div>
+</section>
+
+<!-- ══ S10: MARANGONI ══ -->
+<section class="sc" id="s10">
+  <div class="stg co">Chương 10</div>
+  <h2 class="stt">Hiệu ứng Marangoni</h2>
+  <div class="ssu">Dòng chảy do gradient sức căng bề mặt — nhiệt, nồng độ, ứng dụng</div>
+  <p>Gradient γ dọc bề mặt tạo ra <strong>dòng chảy tiếp tuyến</strong> từ vùng γ thấp sang γ cao. Hiệu ứng Marangoni xuất hiện trong hàn laser, vi lỏng, sấy giọt và "nước mắt rượu vang".</p>
+  <div class="dcw">
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%">
+      <defs>
+        <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e8593c" stop-opacity=".4"/><stop offset="100%" stop-color="#3b8bd4" stop-opacity=".4"/></linearGradient>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <rect x="20" y="65" width="720" height="105" rx="6" fill="rgba(15,163,177,.08)" stroke="rgba(15,163,177,.2)" stroke-width=".8"/>
+      <rect x="20" y="65" width="720" height="105" rx="6" fill="url(#tg)" opacity=".5"/>
+      <line x1="20" y1="65" x2="740" y2="65" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+      <text x="65" y="50" fill="#e8593c" font-size="11" font-family="Inter,sans-serif" font-weight="500">Nóng → γ thấp</text>
+      <text x="590" y="50" fill="#3b8bd4" font-size="11" font-family="Inter,sans-serif" font-weight="500">Lạnh → γ cao</text>
+      <line x1="105" y1="65" x2="210" y2="65" stroke="#e8b84b" stroke-width="2" marker-end="url(#arr)" style="animation:flo 2s linear infinite"/>
+      <line x1="245" y1="65" x2="370" y2="65" stroke="#e8b84b" stroke-width="2" marker-end="url(#arr)" style="animation:flo 2s linear infinite .5s"/>
+      <line x1="405" y1="65" x2="530" y2="65" stroke="#e8b84b" stroke-width="2" marker-end="url(#arr)" style="animation:flo 2s linear infinite 1s"/>
+      <line x1="565" y1="65" x2="650" y2="65" stroke="#e8b84b" stroke-width="2" marker-end="url(#arr)" style="animation:flo 2s linear infinite 1.5s"/>
+      <text x="380" y="58" fill="#e8b84b" font-size="9.5" font-family="Inter,sans-serif" text-anchor="middle">Dòng Marangoni (bề mặt)</text>
+      <path d="M660 75 Q680 120 660 150 L100 150 Q80 150 80 120 L80 75" fill="none" stroke="rgba(15,163,177,.4)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <text x="380" y="146" fill="rgba(15,163,177,.55)" font-size="9.5" font-family="Inter,sans-serif" text-anchor="middle">Hoàn lưu (trong lòng lỏng)</text>
+      <text x="380" y="188" fill="#5a6e8a" font-size="10" font-family="Inter,sans-serif" text-anchor="middle">Thermal Marangoni Convection</text>
+    </svg>
+  </div>
+  <div class="eq vl">
+    <div class="eql">Eq. 10.1 &amp; 10.2</div>
+    $$\tau_{Ma} = \nabla_s\gamma = \frac{\partial\gamma}{\partial T}\nabla_s T + \frac{\partial\gamma}{\partial c}\nabla_s c$$
+    $$Ma_T = \frac{|\partial\gamma/\partial T|\cdot\Delta T\cdot L}{\mu\cdot\alpha} \qquad;\qquad Ma_c = \frac{|\partial\gamma/\partial c|\cdot\Delta c\cdot L}{\mu\cdot D}$$
+    <div class="eqd">α: khuếch tán nhiệt; D: khuếch tán phân tử. Thường Ma_c ≫ Ma_T vì D ≪ α</div>
+  </div>
+  <div class="g2">
+    <div class="cd vl"><div class="clb">Nước mắt rượu vang</div><p style="font-size:13px;margin:0">Ethanol bay hơi không đều → gradient nồng độ → Marangoni → kéo lỏng lên thành ly → hình thành "giọt nước mắt".</p></div>
+    <div class="cd vl"><div class="clb">Hàn laser</div><p style="font-size:13px;margin:0">Dòng Marangoni từ tâm nóng (γ thấp) ra rìa lạnh (γ cao) → bể nóng chảy trải rộng → mối hàn rộng, nông.</p></div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 10</div><div class="qb">
+    <div class="qq">Trong hàn laser, bể nóng chảy có tâm nóng nhất (∂γ/∂T &lt; 0). Dòng Marangoni bề mặt di chuyển theo hướng nào?</div>
+    <div class="qo-wrap" id="q10-opts">
+      <div class="qo" onclick="CQ('q10',this,false)"><span class="k">A</span>Từ rìa vào tâm → mối hàn hẹp, sâu</div>
+      <div class="qo" onclick="CQ('q10',this,true)"><span class="k">B</span>Từ tâm nóng (γ thấp) ra rìa lạnh (γ cao) → lỏng trải rộng → mối hàn rộng, nông</div>
+      <div class="qo" onclick="CQ('q10',this,false)"><span class="k">C</span>Xuống đáy → mối hàn sâu, hẹp</div>
+      <div class="qo" onclick="CQ('q10',this,false)"><span class="k">D</span>Không có Marangoni vì kim loại nóng chảy có γ quá lớn</div>
+    </div>
+    <div class="qfb" id="q10-fb"></div>
+    <button class="qnx" id="q10-next" onclick="SN('s11')">Tiếp: Điện động học →</button>
+  </div></div>
+</section>
+
+<!-- ══ S11: ĐIỆN ĐỘNG HỌC ══ -->
+<section class="sc" id="s11">
+  <div class="stg co">Chương 11</div>
+  <h2 class="stt">Điện động học &amp; Lớp kép điện</h2>
+  <div class="ssu">EDL, chiều dài Debye, ζ-potential, điện di và điện thẩm</div>
+  <p>Bề mặt rắn trong dung dịch điện ly thường mang điện tích → ion trái dấu tạo <strong>lớp kép điện</strong> (EDL) — chi phối ổn định keo và điện động học.</p>
+  <div class="eq tl">
+    <div class="eql">Eq. 11.1 — Gouy–Chapman</div>
+    $$\psi(x) = \psi_0\exp(-\kappa x) \qquad;\qquad \lambda_D = \kappa^{-1} = \sqrt{\frac{\varepsilon_0\varepsilon_r k_BT}{2n_0z^2e^2}}$$
+    <div class="eqd">λ_D: chiều dài Debye [nm]; phụ thuộc mạnh vào nồng độ và hóa trị ion</div>
+  </div>
+  <table class="dt">
+    <thead><tr><th>Dung dịch</th><th>c (mol/L)</th><th>λ_D (nm)</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td>NaCl / nước (25°C)</td><td>0.001</td><td class="ht">9.6</td><td>Loãng — keo ổn định tốt</td></tr>
+      <tr><td>NaCl / nước</td><td>0.01</td><td class="ht">3.0</td><td></td></tr>
+      <tr><td>NaCl / nước</td><td>0.1</td><td class="hg">0.96</td><td>Nước biển — dễ keo tụ</td></tr>
+      <tr><td>CaCl₂ (z=2)</td><td>0.01</td><td>1.75</td><td>Ion hóa trị 2: λ_D giảm mạnh hơn</td></tr>
+    </tbody>
+  </table>
+  <div class="eq tl">
+    <div class="eql">Eq. 11.2 — Smoluchowski &amp; Hückel</div>
+    $$\mu_e = \frac{\varepsilon_0\varepsilon_r\zeta}{\eta}\;(\kappa r\gg1) \qquad;\qquad \mu_e = \frac{2\varepsilon_0\varepsilon_r\zeta}{3\eta}\;(\kappa r\ll1)$$
+    <div class="eqd">Điện di (electrophoresis): hạt mang điện di chuyển trong điện trường; điện thẩm: dòng điện thẩm v_eo = −(ε₀ε_rζ/η)E</div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 11</div><div class="qb">
+    <div class="qq">Huyền phù TiO₂ (ζ = −35 mV, pH 7) ổn định. Thêm CaCl₂ (0.05 mol/L) → keo tụ ngay. Giải thích theo DLVO:</div>
+    <div class="qo-wrap" id="q11-opts">
+      <div class="qo" onclick="CQ('q11',this,false)"><span class="k">A</span>Ca²⁺ phản ứng hóa học với TiO₂</div>
+      <div class="qo" onclick="CQ('q11',this,true)"><span class="k">B</span>Ca²⁺ (z=2) nén mạnh lớp kép (κ ∝ √(cz²)) → lực đẩy điện yếu → Van der Waals thắng → keo tụ (Schulze–Hardy: lực keo tụ ∝ z⁻⁶)</div>
+      <div class="qo" onclick="CQ('q11',this,false)"><span class="k">C</span>CaCl₂ tăng ζ lên dương → hệ bất ổn</div>
+      <div class="qo" onclick="CQ('q11',this,false)"><span class="k">D</span>Marangoni do gradient nồng độ CaCl₂</div>
+    </div>
+    <div class="qfb" id="q11-fb"></div>
+    <button class="qnx" id="q11-next" onclick="SN('s12')">Tiếp: Áp suất tách →</button>
+  </div></div>
+</section>
+
+<!-- ══ S12: ÁP SUẤT TÁCH ══ -->
+<section class="sc" id="s12">
+  <div class="stg co">Chương 12</div>
+  <h2 class="stt">Áp suất tách &amp; Nhiệt động học màng mỏng</h2>
+  <div class="ssu">Disjoining pressure Π(h), ổn định màng lỏng và spinodal dewetting</div>
+  <p>Khi màng lỏng mỏng (h &lt; 100 nm), hai bề mặt "cảm nhận" nhau qua lực tầm xa — tổng hợp thành <strong>áp suất tách</strong> Π(h) do Derjaguin (1936).</p>
+  <div class="eq co">
+    <div class="eql">Eq. 12.1–12.3</div>
+    $$\Pi(h) = \Pi_{VdW} + \Pi_{EDL} + \Pi_{steric} + \Pi_{struct}$$
+    $$\Pi_{VdW} = -\frac{A_H}{6\pi h^3} \qquad;\qquad \Pi_{EDL} = 64n_0k_BT\tanh^2\!\!\left(\frac{ze\zeta}{4k_BT}\right)e^{-\kappa h}$$
+    $$\frac{\partial\Pi}{\partial h}\bigg|_{h_0} < 0 \Rightarrow \text{ổn định} \qquad;\qquad \frac{\partial\Pi}{\partial h}\bigg|_{h_0} > 0 \Rightarrow \text{spinodal dewetting}$$
+    <div class="eqd">Bước sóng dewetting: λ* = 2π√(2γ/|∂Π/∂h|) ~ 1–10 μm trong màng polymer</div>
+  </div>
+  <div class="g2">
+    <div class="cd co"><div class="clb">Π_VdW (thường âm)</div><p style="font-size:13px;margin:0">Gây mỏng màng → bất ổn. Ngoại trừ A_H &lt; 0.</p></div>
+    <div class="cd tl"><div class="clb">Π_EDL (dương — đẩy)</div><p style="font-size:13px;margin:0">Ổn định màng khi hai bề mặt cùng dấu điện. Thêm muối → yếu đi.</p></div>
+    <div class="cd gr"><div class="clb">Π_steric (dương)</div><p style="font-size:13px;margin:0">Polymer/PEG hấp phụ → không phụ thuộc điện ly.</p></div>
+    <div class="cd vl"><div class="clb">Π_struct</div><p style="font-size:13px;margin:0">Tổ chức phân tử dung môi — ổn định Newton black film (~5 nm).</p></div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 12</div><div class="qb">
+    <div class="qq">Bong bóng xà phòng "đen" (Newton black film, ~5 nm) bền dù Π_VdW gây bất ổn. Cơ chế nào ổn định nó?</div>
+    <div class="qo-wrap" id="q12-opts">
+      <div class="qo" onclick="CQ('q12',this,false)"><span class="k">A</span>Áp suất Laplace bù trừ hoàn toàn Π_VdW</div>
+      <div class="qo" onclick="CQ('q12',this,false)"><span class="k">B</span>Màng rất mỏng nên Van der Waals không còn tác dụng</div>
+      <div class="qo" onclick="CQ('q12',this,true)"><span class="k">C</span>Π_struct (cấu trúc phân tử nước) và Π_steric (đầu phân cực surfactant) cân bằng Π_VdW âm tại h ≈ 5 nm</div>
+      <div class="qo" onclick="CQ('q12',this,false)"><span class="k">D</span>Hằng số Hamaker của xà phòng là âm</div>
+    </div>
+    <div class="qfb" id="q12-fb"></div>
+    <button class="qnx" id="q12-next" onclick="SN('s13')">Tiếp: Công bám dính →</button>
+  </div></div>
+</section>
+
+<!-- ══ S13: DUPRÉ ══ -->
+<section class="sc" id="s13">
+  <div class="stg co">Chương 13</div>
+  <h2 class="stt">Công bám dính &amp; Hệ số trải rộng</h2>
+  <div class="ssu">Dupré work of adhesion, spreading coefficient và phân tích thành phần γ (Owens–Wendt)</div>
+  <div class="eq">
+    <div class="eql">Eq. 13.1–13.3</div>
+    $$W_{A,12} = \gamma_1 + \gamma_2 - \gamma_{12} \qquad;\qquad W_{SL} = \gamma_{LV}(1+\cos\theta)$$
+    $$S = \gamma_{SG} - \gamma_{SL} - \gamma_{LG} = W_A - 2\gamma_{LG}$$
+    <div class="eqd">S &gt; 0: thấm ướt hoàn toàn (chất lỏng tự trải thành màng); S &lt; 0: thấm ướt một phần</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 13.4 — Owens–Wendt–Rabel–Kaelble</div>
+    $$W_A = 2\!\left(\sqrt{\gamma_S^d\gamma_L^d}+\sqrt{\gamma_S^p\gamma_L^p}\right)$$
+    <div class="eqd">γ^d: thành phần phân tán (London); γ^p: thành phần phân cực. Cần ≥ 2 chất lỏng để tách γ_S^d và γ_S^p</div>
+  </div>
+  <!-- CALC: Adhesion -->
+  <div class="cp"><div class="ch"><div class="ci">🔗</div><div><div class="ctt">Máy tính Công bám dính &amp; Trải rộng</div><div class="cds">Hệ lỏng trên bề mặt rắn</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>γ_SG (mJ/m²)</label><input type="range" min="10" max="120" value="45" id="ad-sg" oninput="uAd()"><span class="vl2" id="ad-sgv">45</span></div>
+      <div class="cr"><label>γ_SL (mJ/m²)</label><input type="range" min="1" max="80" value="15" id="ad-sl" oninput="uAd()"><span class="vl2" id="ad-slv">15</span></div>
+      <div class="cr"><label>γ_LG (mN/m)</label><input type="range" min="15" max="80" value="72" id="ad-lg" oninput="uAd()"><span class="vl2" id="ad-lgv">72</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:7px;">
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">θ</span><span class="rv" id="ad-th">20°</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">W_A (mJ/m²)</span><span class="rv" id="ad-wa">133</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">S (mJ/m²)</span><span class="rv" id="ad-s" style="color:var(--gr)">−42</span></div>
+        <div class="rr" style="flex-direction:column;gap:3px;"><span class="rl">Thấm ướt</span><span class="rv" id="ad-w" style="font-size:14px">Một phần</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 13</div><div class="qb">
+    <div class="qq">Tại sao nước KHÔNG trải rộng trên dầu (γ_nước ≫ γ_dầu)?</div>
+    <div class="qo-wrap" id="q13-opts">
+      <div class="qo" onclick="CQ('q13',this,true)"><span class="k">A</span>S_nước/dầu = γ_dầu − γ_nước − γ_d/n ≈ 30−72−50 = −92 mN/m ≪ 0 → không trải rộng. γ_nước rất cao là nguyên nhân cốt lõi.</div>
+      <div class="qo" onclick="CQ('q13',this,false)"><span class="k">B</span>Dầu nhẹ hơn nên nổi lên và trải rộng theo trọng lực</div>
+      <div class="qo" onclick="CQ('q13',this,false)"><span class="k">C</span>Dầu có độ nhớt thấp hơn nên trải rộng nhanh hơn</div>
+      <div class="qo" onclick="CQ('q13',this,false)"><span class="k">D</span>W_A(dầu/nước) = 0 vì hai chất không tương tác</div>
+    </div>
+    <div class="qfb" id="q13-fb"></div>
+    <button class="qnx" id="q13-next" onclick="SN('s14')">Tiếp: Vi nhũ tương →</button>
+  </div></div>
+</section>
+
+<!-- ══ S14: VI NHŨ TƯƠNG ══ -->
+<section class="sc" id="s14">
+  <div class="stg vl">Chương 14</div>
+  <h2 class="stt">Vi nhũ tương — Microemulsion</h2>
+  <div class="ssu">Nhiệt động học bền vững, hệ Winsor và năng lượng uốn Helfrich</div>
+  <p>Vi nhũ tương là hệ <em>bền nhiệt động</em> (ΔG ≤ 0), tự phát hình thành, kích thước 5–50 nm, trong suốt — hoàn toàn khác với nhũ tương thông thường (chỉ bền động học).</p>
+  <div class="eq vl">
+    <div class="eql">Eq. 14.1–14.3</div>
+    $$\Delta G_{em} = \gamma_{O/W}\Delta A - T\Delta S_{mix} \leq 0 \;\Rightarrow\; \gamma_{O/W}\lesssim 10^{-3}\;\text{mN/m}$$
+    $$f_{bend} = \frac{\kappa_c}{2}(c_1+c_2-2c_0)^2 + \bar{\kappa}c_1c_2$$
+    $$P = \frac{v}{a_0 l_c}\;\Rightarrow\; P<\tfrac{1}{3}\text{: micelle cầu (O/W)}\;;\;P\approx1\text{: lamellar}\;;\;P>1\text{: micelle ngược (W/O)}$$
+    <div class="eqd">κ_c: độ cứng uốn; c₀: độ cong tự nhiên; P: Packing Parameter (Israelachvili)</div>
+  </div>
+  <div class="g4">
+    <div class="cd tl" style="text-align:center"><div class="clb" style="justify-content:center">Winsor I</div><p style="font-size:18px;margin:5px 0">O/W</p><p style="font-size:11px;color:var(--txd);margin:0">HLB cao</p></div>
+    <div class="cd gd" style="text-align:center"><div class="clb" style="justify-content:center;color:var(--gd)">Winsor II</div><p style="font-size:18px;margin:5px 0">W/O</p><p style="font-size:11px;color:var(--txd);margin:0">HLB thấp</p></div>
+    <div class="cd vl" style="text-align:center"><div class="clb" style="justify-content:center">Winsor III</div><p style="font-size:18px;margin:5px 0">Biscont.</p><p style="font-size:11px;color:var(--txd);margin:0">γ cực thấp → EOR</p></div>
+    <div class="cd gr" style="text-align:center"><div class="clb" style="justify-content:center">Winsor IV</div><p style="font-size:18px;margin:5px 0">Đơn pha</p><p style="font-size:11px;color:var(--txd);margin:0">Dầu+nước hòa tan</p></div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 14</div><div class="qb">
+    <div class="qq">SDS có Packing Parameter P = 0.28. Dự đoán cấu trúc tự tổ chức và loại Winsor:</div>
+    <div class="qo-wrap" id="q14-opts">
+      <div class="qo" onclick="CQ('q14',this,false)"><span class="k">A</span>P &lt; 1/2 → lamellar → Winsor III</div>
+      <div class="qo" onclick="CQ('q14',this,true)"><span class="k">B</span>P = 0.28 &lt; 1/3 → micelle cầu → Winsor I (O/W: dầu phân tán trong nước)</div>
+      <div class="qo" onclick="CQ('q14',this,false)"><span class="k">C</span>P &lt; 1 → luôn là Winsor IV đơn pha</div>
+      <div class="qo" onclick="CQ('q14',this,false)"><span class="k">D</span>P = 0.28 → micelle ngược → Winsor II</div>
+    </div>
+    <div class="qfb" id="q14-fb"></div>
+    <button class="qnx" id="q14-next" onclick="SN('s15')">Tiếp: Lưu biến học bề mặt →</button>
+  </div></div>
+</section>
+
+<!-- ══ S15: LƯU BIẾN HỌC BỀ MẶT ══ -->
+<section class="sc" id="s15">
+  <div class="stg vl">Chương 15</div>
+  <h2 class="stt">Lưu biến học bề mặt</h2>
+  <div class="ssu">Độ đàn hồi Gibbs, số Boussinesq và ổn định bọt/nhũ</div>
+  <p>Bề mặt có tính chất <strong>cơ học riêng</strong> — độ đàn hồi và độ nhớt — quyết định ổn định động học của bọt, nhũ tương và màng mỏng.</p>
+  <div class="eq">
+    <div class="eql">Eq. 15.1 — Độ đàn hồi Gibbs (Lucassen)</div>
+    $$E_G = -\frac{d\gamma}{d\ln\Gamma} \qquad;\qquad E = \frac{E_0}{1+\varepsilon_D+i\varepsilon_D},\;\varepsilon_D = \sqrt{\frac{D\omega}{2}}\cdot\frac{dc}{d\Gamma}$$
+    <div class="eqd">E_G lớn → màng kháng biến dạng → bọt bền; ω: tần số dao động</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 15.2 — Số Boussinesq</div>
+    $$Bq = \frac{\eta_s}{\eta_b\cdot L} \quad;\quad Bq\gg1\text{: độ nhớt bề mặt chi phối (màng protein, lipid)}$$
+  </div>
+  <!-- CALC: Elasticity -->
+  <div class="cp"><div class="ch"><div class="ci">📊</div><div><div class="ctt">Đồ thị Độ đàn hồi Gibbs theo tần số</div><div class="cds">Mô hình Lucassen–van den Tempel</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>E₀ (Gibbs elasticity, mN/m)</label><input type="range" min="1" max="80" value="30" id="el-e0" oninput="uEl()"><span class="vl2" id="el-e0v">30 mN/m</span></div>
+      <div class="cr"><label>D (×10⁻¹⁰ m²/s)</label><input type="range" min="1" max="50" value="10" id="el-d" oninput="uEl()"><span class="vl2" id="el-dv">10</span></div>
+      <div class="cr"><label>dc/dΓ (m⁻¹)</label><input type="range" min="100" max="5000" value="1000" step="100" id="el-sl" oninput="uEl()"><span class="vl2" id="el-slv">1000</span></div>
+      <canvas id="el-chart" class="cc" height="210"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 15</div><div class="qb">
+    <div class="qq">Bọt bia bền hơn bọt nước cất nhiều lần dù cả hai có surfactant tương tự. Phân tích lưu biến học bề mặt nào đúng nhất?</div>
+    <div class="qo-wrap" id="q15-opts">
+      <div class="qo" onclick="CQ('q15',this,false)"><span class="k">A</span>CO₂ trong bia tạo ΔP Laplace lớn hơn → bọt bền hơn</div>
+      <div class="qo" onclick="CQ('q15',this,true)"><span class="k">B</span>Protein bia (LTP, β-glucan) tạo màng visco-đàn hồi với E_G và η_s cao, đồng thời Π_steric ngăn màng thoát lỏng — cộng hưởng nhiều cơ chế ổn định</div>
+      <div class="qo" onclick="CQ('q15',this,false)"><span class="k">C</span>Ethanol giảm γ → giảm ΔP → bọt ít xẹp</div>
+      <div class="qo" onclick="CQ('q15',this,false)"><span class="k">D</span>Nhiệt độ lạnh tăng độ nhớt bulk → bọt không thoát</div>
+    </div>
+    <div class="qfb" id="q15-fb"></div>
+    <button class="qnx" id="q15-next" onclick="SN('s16')">Tiếp: Động học thấm ướt →</button>
+  </div></div>
+</section>
+
+<!-- ══ S16: ĐỘNG HỌC THẤM ƯỚT ══ -->
+<section class="sc" id="s16">
+  <div class="stg gd">Chương 16</div>
+  <h2 class="stt">Động học thấm ướt</h2>
+  <div class="ssu">Số mao dẫn Ca, định luật Tanner, Cox–Voinov và trễ tiếp xúc</div>
+  <p>Nhiệt động học cho biết góc tiếp xúc <em>cân bằng</em> θ_Y. Khi giọt lỏng chuyển động, góc tiếp xúc thay đổi theo vận tốc — đây là lĩnh vực <strong>động học thấm ướt</strong> với ứng dụng trực tiếp trong sơn phủ, in phun và vi lỏng.</p>
+  <h3 class="sh">Trễ tiếp xúc (Contact Angle Hysteresis)</h3>
+  <div class="g2">
+    <div class="cd tl"><div class="clb">Nguồn gốc trễ</div><ul class="cl" style="margin:5px 0"><li>Nhám bề mặt — mép bị "kẹt" tại lồi lõm</li><li>Không đồng nhất hóa học cục bộ</li><li>Hấp phụ phân tử tại đường tiếp xúc</li></ul></div>
+    <div class="cd gd"><div class="clb">Giọt trên bề mặt nghiêng</div><p style="font-size:13px;margin:0">Trượt khi: mg sinα = γ_LG·w·(cosθ_r − cosθ_a)<br>Δθ = θ_a − θ_r nhỏ → giọt dễ lăn → tự làm sạch tốt.</p></div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 16.1–16.2</div>
+    $$Ca = \frac{\mu U}{\gamma_{LG}} \qquad;\qquad \theta_d \approx K\cdot Ca^{1/3} \quad (K\approx4.54\text{ — Tanner 1979, S}&gt;0)$$
+    $$R(t) \sim t^{1/10}\text{ (Tanner)}\qquad;\qquad\theta_d^3 = \theta_s^3 + 9\,Ca\cdot\ln\!\left(\frac{L}{l_s}\right)\text{ (Cox–Voinov)}$$
+    <div class="eqd">Ca: số mao dẫn; θ_d: góc tiếp xúc động; ln(L/l_s) ≈ 12–15; L ~ mm (vĩ mô); l_s ~ nm (vi mô)</div>
+  </div>
+  <!-- CALC: Cox-Voinov -->
+  <div class="cp"><div class="ch"><div class="ci">🌊</div><div><div class="ctt">Máy tính Cox–Voinov</div><div class="cds">θ_d³ = θ_s³ + 9·Ca·ln(L/l_s)</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>Góc tĩnh θ_s (°)</label><input type="range" min="5" max="90" value="20" id="cv-ts" oninput="uCV()"><span class="vl2" id="cv-tsv">20°</span></div>
+      <div class="cr"><label>Ca (×10⁻³)</label><input type="range" min=".1" max="10" value="1" step=".1" id="cv-ca" oninput="uCV()"><span class="vl2" id="cv-cav">1.0×10⁻³</span></div>
+      <div class="cr"><label>ln(L/l_s)</label><input type="range" min="10" max="18" value="13" step=".5" id="cv-ln" oninput="uCV()"><span class="vl2" id="cv-lnv">13</span></div>
+      <div class="rr"><span class="rl">θ_d =</span><span class="rv" id="cv-res">22.4</span><span class="ru">°</span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">Δθ = θ_d − θ_s: <span id="cv-dth" style="color:var(--gd)">+2.4°</span></span></div>
+      <canvas id="cv-chart" class="cc" height="195"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 16</div><div class="qb">
+    <div class="qq">Bề mặt A: θ_a = 110°, θ_r = 108° (Δθ = 2°). Bề mặt B: θ_a = 105°, θ_r = 60° (Δθ = 45°). Bề mặt nào tự làm sạch tốt hơn?</div>
+    <div class="qo-wrap" id="q16-opts">
+      <div class="qo" onclick="CQ('q16',this,true)"><span class="k">A</span>Bề mặt A — Δθ nhỏ (2°) → lực giữ giọt yếu → giọt dễ lăn, cuốn theo bụi bẩn; B có Δθ lớn → giọt bị "kẹt"</div>
+      <div class="qo" onclick="CQ('q16',this,false)"><span class="k">B</span>Bề mặt B — θ_a cao hơn nên kỵ nước hơn và tự làm sạch tốt hơn</div>
+      <div class="qo" onclick="CQ('q16',this,false)"><span class="k">C</span>Hai bề mặt tương đương vì θ_a gần nhau</div>
+      <div class="qo" onclick="CQ('q16',this,false)"><span class="k">D</span>Không kết luận được nếu không biết θ_Y</div>
+    </div>
+    <div class="qfb" id="q16-fb"></div>
+    <button class="qnx" id="q16-next" onclick="SN('s17')">Tiếp: EWOD →</button>
+  </div></div>
+</section>
+
+<!-- ══ S17: EWOD ══ -->
+<section class="sc" id="s17">
+  <div class="stg gd">Chương 17</div>
+  <h2 class="stt">Điện mao dẫn &amp; EWOD</h2>
+  <div class="ssu">Phương trình Lippmann, điện thấm ướt và ứng dụng vi lỏng kỹ thuật số</div>
+  <p>Gabriel Lippmann (Nobel 1908) phát hiện sức căng bề mặt thay đổi khi áp điện thế. Nguyên lý này ngày nay được ứng dụng trong <strong>EWOD</strong> (Electrowetting On Dielectric) — nền tảng của vi lỏng kỹ thuật số, e-paper và liquid lens.</p>
+  <div class="eq vl">
+    <div class="eql">Eq. 17.1 — Lippmann (1875)</div>
+    $$\left(\frac{d\gamma}{dE}\right)_{T,P,\mu_i} = -\sigma_s \qquad;\qquad \gamma(E) = \gamma_{pzc} - \frac{C}{2}(E - E_{pzc})^2$$
+    <div class="eqd">σ_s: mật độ điện tích bề mặt [C/m²]; C: điện dung lớp kép [F/m²]; parabola với đỉnh tại E_pzc</div>
+  </div>
+  <div class="eq vl">
+    <div class="eql">Eq. 17.2 — Lippmann–Young (EWOD)</div>
+    $$\cos\theta(V) = \cos\theta_Y + \frac{\varepsilon_0\varepsilon_r}{2\gamma_{LG}\,d}\,V^2 = \cos\theta_Y + \eta_{EW}$$
+    <div class="eqd">η_EW: số điện thấm ướt; d: chiều dày điện môi [m]; θ giảm khi tăng V → giọt trải rộng</div>
+  </div>
+  <div class="al vio"><strong>Bão hòa góc (Contact angle saturation):</strong> θ ngừng giảm khi V vượt ngưỡng V_sat — do rò điện và bẫy điện tích. Đây là giới hạn thực tiễn của EWOD chưa được CNT giải thích hoàn toàn.</div>
+  <!-- CALC: EWOD -->
+  <div class="cp"><div class="ch"><div class="ci">⚡</div><div><div class="ctt">Máy tính EWOD — Lippmann–Young</div><div class="cds">θ(V) = arccos[cosθ_Y + ε₀ε_rV²/(2γd)]</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>θ_Y (Young, °)</label><input type="range" min="60" max="150" value="110" id="ew-ty" oninput="uEW()"><span class="vl2" id="ew-tyv">110°</span></div>
+      <div class="cr"><label>γ_LG (mN/m)</label><input type="range" min="20" max="80" value="72" id="ew-g" oninput="uEW()"><span class="vl2" id="ew-gv">72 mN/m</span></div>
+      <div class="cr"><label>ε_r (điện môi)</label><input type="range" min="2" max="10" value="3" step=".5" id="ew-er" oninput="uEW()"><span class="vl2" id="ew-erv">3</span></div>
+      <div class="cr"><label>d (μm)</label><input type="range" min="1" max="20" value="5" id="ew-d" oninput="uEW()"><span class="vl2" id="ew-dv">5 μm</span></div>
+      <div class="cr"><label>V (Volt)</label><input type="range" min="0" max="200" value="80" id="ew-v" oninput="uEW()"><span class="vl2" id="ew-vv">80 V</span></div>
+      <div class="rr"><span class="rl">θ(V) =</span><span class="rv" id="ew-res">78°</span><span class="ru"></span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">η_EW = <span id="ew-eta" style="color:var(--gd)">0.18</span></span></div>
+      <canvas id="ew-chart" class="cc" height="195"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 17</div><div class="qb">
+    <div class="qq">Theo Lippmann–Young, khi tăng V trên bề mặt kỵ nước (θ_Y = 120°), góc tiếp xúc θ(V) thay đổi thế nào?</div>
+    <div class="qo-wrap" id="q17-opts">
+      <div class="qo" onclick="CQ('q17',this,false)"><span class="k">A</span>Tăng — điện trường làm bề mặt kỵ nước hơn</div>
+      <div class="qo" onclick="CQ('q17',this,true)"><span class="k">B</span>Giảm — η_EW = ε₀ε_rV²/(2γd) &gt; 0, cosθ tăng → θ giảm; tại V đủ lớn có thể đạt θ &lt; 90°</div>
+      <div class="qo" onclick="CQ('q17',this,false)"><span class="k">C</span>Không thay đổi — Lippmann chỉ áp dụng cho thủy ngân</div>
+      <div class="qo" onclick="CQ('q17',this,false)"><span class="k">D</span>Phụ thuộc dấu điện thế (dương tăng, âm giảm)</div>
+    </div>
+    <div class="qfb" id="q17-fb"></div>
+    <button class="qnx" id="q17-next" onclick="SN('s18')">Tiếp: Màng đơn phân tử →</button>
+  </div></div>
+</section>
+
+<!-- ══ S18: LANGMUIR MONOLAYER ══ -->
+<section class="sc" id="s18">
+  <div class="stg gd">Chương 18</div>
+  <h2 class="stt">Màng đơn phân tử Langmuir &amp; Lắng đọng LB</h2>
+  <div class="ssu">Đường đẳng nhiệt Π–A, phương trình trạng thái 2D và màng Langmuir–Blodgett</div>
+  <p>Trong máng Langmuir, phân tử lưỡng tính trải thành <strong>màng đơn phân tử</strong> trên bề mặt nước. Nén màng bằng rào chắn cho phép nghiên cứu trực tiếp nhiệt động học 2D.</p>
+  <div class="eq tl">
+    <div class="eql">Eq. 18.1–18.2</div>
+    $$\Pi = \gamma_0 - \gamma \quad [mN/m]$$
+    $$\text{Khí lý tưởng 2D:}\;\Pi A = k_BT \qquad\text{Volmer:}\;\Pi(A-A_0) = k_BT$$
+    $$\text{Van der Waals 2D:}\;(\Pi + a/A^2)(A-b) = k_BT$$
+    <div class="eqd">A₀, b: diện tích loại trừ phân tử [nm²]; a: hằng số hút [mN·nm²/m]. Plateau trên đường Π–A = chuyển pha LE→LC</div>
+  </div>
+  <div class="g2">
+    <div class="cd tl"><div class="clb">Màng LB (Y-type)</div><p style="font-size:13px;margin:0">Nhúng cơ chất xuống–lên qua màng ở Π = const → lắng đọng lớp đơn phân tử. Dùng tạo màng mỏng quang học, cảm biến bề mặt.</p></div>
+    <div class="cd vl"><div class="clb">SAM — Thiol trên Au(111)</div><p style="font-size:13px;margin:0">HS–(CH₂)_n–X hấp phụ hóa học trên Au. Au–S bond ~167 kJ/mol. Tự tổ chức thành mạng (√3×√3)R30°. Nhóm đầu X tùy chỉnh chức năng bề mặt.</p></div>
+  </div>
+  <!-- CALC: Π-A -->
+  <div class="cp"><div class="ch"><div class="ci">📐</div><div><div class="ctt">Đồ thị Π–A (Van der Waals 2D)</div><div class="cds">So sánh khí lý tưởng, Volmer và vdW 2D</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>A₀ / b (nm²/phân tử)</label><input type="range" min=".1" max=".5" value=".2" step=".01" id="pa-b" oninput="uPA()"><span class="vl2" id="pa-bv">0.20</span></div>
+      <div class="cr"><label>a (mN·nm²) — hút phân tử</label><input type="range" min=".5" max="5" value="2" step=".1" id="pa-a" oninput="uPA()"><span class="vl2" id="pa-av">2.0</span></div>
+      <div class="cr"><label>T (°C)</label><input type="range" min="10" max="40" value="25" id="pa-t" oninput="uPA()"><span class="vl2" id="pa-tv">25 °C</span></div>
+      <canvas id="pa-chart" class="cc" height="205"></canvas>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 18</div><div class="qb">
+    <div class="qq">Trên đường đẳng nhiệt Π–A của DPPC (lipid), tại A ≈ 0.50 nm²/phân tử xuất hiện bệ nằm ngang (plateau). Hiện tượng này có ý nghĩa gì?</div>
+    <div class="qo-wrap" id="q18-opts">
+      <div class="qo" onclick="CQ('q18',this,false)"><span class="k">A</span>Màng đạt áp suất cực đại và sập (collapse)</div>
+      <div class="qo" onclick="CQ('q18',this,true)"><span class="k">B</span>Chuyển pha bậc nhất LE→LC (liquid expanded → liquid condensed): hai pha cùng tồn tại ở cùng Π — tương tự hơi ngưng tụ 3D. Đặc trưng của DPPC tại ~5–10 mN/m.</div>
+      <div class="qo" onclick="CQ('q18',this,false)"><span class="k">C</span>Phân tử bị hòa tan vào nước tại áp suất này</div>
+      <div class="qo" onclick="CQ('q18',this,false)"><span class="k">D</span>Màng trở thành khí 2D lý tưởng tại điểm này</div>
+    </div>
+    <div class="qfb" id="q18-fb"></div>
+    <button class="qnx" id="q18-next" onclick="SN('s19')">Tiếp: Polymer tại bề mặt →</button>
+  </div></div>
+</section>
+
+<!-- ══ S19: POLYMER BRUSH ══ -->
+<section class="sc" id="s19">
+  <div class="stg vl">Chương 19</div>
+  <h2 class="stt">Polymer tại bề mặt</h2>
+  <div class="ssu">Alexander–de Gennes brush theory, ổn định lập thể và PEGylation</div>
+  <p>Polymer ghép lên bề mặt (polymer brush) tạo <strong>rào cản lập thể</strong> (steric barrier) ngăn kết tụ hạt keo — hiệu quả trong môi trường có điện ly cao nơi DLVO thất bại.</p>
+  <div class="eq vl">
+    <div class="eql">Eq. 19.1–19.2 — Alexander–de Gennes</div>
+    $$L \approx N\,a\,(a^2\sigma_g)^{1/3} \qquad;\qquad \sigma_g = \frac{1}{D^2}$$
+    $$\frac{G(D)}{A} \approx k_BT\,\sigma_g^{3/2}\!\left[\frac{4}{5}\!\left(\frac{2L}{D}\right)^{5/4} + \frac{4}{7}\!\left(\frac{D}{2L}\right)^{7/4} - \frac{48}{35}\right] \quad (D < 2L)$$
+    <div class="eqd">N: số monomer; a ≈ 0.5 nm; σ_g: mật độ ghép [chains/m²]; D: khoảng cách điểm ghép; G/A: lực đẩy tăng đơn điệu khi D → 0</div>
+  </div>
+  <div class="g2">
+    <div class="cd vl"><div class="clb">Steric vs DLVO</div><ul class="cl" style="margin:5px 0">
+      <li><strong>DLVO:</strong> phụ thuộc mạnh điện ly — thất bại ở muối sinh lý (0.15 M NaCl, λ_D ≈ 0.8 nm)</li>
+      <li><strong>Steric:</strong> không phụ thuộc muối — ổn định bền vững trong huyết thanh</li>
+    </ul></div>
+    <div class="cd tl"><div class="clb">PEGylation trong dược phẩm</div><p style="font-size:13px;margin:0">Ghép PEG (2–5 kDa) lên hạt nano liposome/PLGA: giảm hấp phụ protein (opsonization), kéo dài t₁/₂ từ ~30 phút lên &gt;24 giờ — "stealth nanoparticles".</p></div>
+  </div>
+  <table class="dt">
+    <thead><tr><th>Chế độ polymer</th><th>Điều kiện</th><th>Chiều cao L</th><th>Ổn định</th></tr></thead>
+    <tbody>
+      <tr><td>Mushroom</td><td>σ_g &lt; 1/R_F²</td><td>~ R_F = N^(3/5)a</td><td>Yếu (cầu nối)</td></tr>
+      <tr><td>Brush</td><td>σ_g &gt; 1/R_F²</td><td>~ N·a·(σ_g a²)^(1/3) ≫ R_F</td><td>Mạnh, đơn điệu đẩy</td></tr>
+      <tr><td>Brush dày (high density)</td><td>σ_g → 1/a²</td><td>→ N·a (fully stretched)</td><td>Rất mạnh</td></tr>
+    </tbody>
+  </table>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 19</div><div class="qb">
+    <div class="qq">Để ổn định hạt nano Fe₃O₄ trong dung dịch muối sinh lý (NaCl 0.15 mol/L, λ_D ≈ 0.8 nm), chiến lược nào hiệu quả hơn?</div>
+    <div class="qo-wrap" id="q19-opts">
+      <div class="qo" onclick="CQ('q19',this,false)"><span class="k">A</span>Tăng điện tích bề mặt (tăng |ζ|) — DLVO ổn định tốt trong muối sinh lý</div>
+      <div class="qo" onclick="CQ('q19',this,true)"><span class="k">B</span>Phủ PEG brush (L ≫ λ_D = 0.8 nm) — steric không phụ thuộc muối; ở 0.15 mol/L DLVO thất bại hoàn toàn</div>
+      <div class="qo" onclick="CQ('q19',this,false)"><span class="k">C</span>Thêm surfactant trên CMC → giảm γ → ổn định DLVO tốt hơn</div>
+      <div class="qo" onclick="CQ('q19',this,false)"><span class="k">D</span>Tăng pH → tăng điện tích âm trên Fe₃O₄ → đủ để chống kết tụ</div>
+    </div>
+    <div class="qfb" id="q19-fb"></div>
+    <button class="qnx" id="q19-next" onclick="SN('s20')">Tiếp: Hấp phụ cạnh tranh →</button>
+  </div></div>
+</section>
+
+<!-- ══ S20: HẤP PHỤ CẠNH TRANH ══ -->
+<section class="sc" id="s20">
+  <div class="stg vl">Chương 20</div>
+  <h2 class="stt">Hấp phụ cạnh tranh &amp; Nhiệt hấp phụ</h2>
+  <div class="ssu">Langmuir đa cấu tử, lý thuyết IAS (Myers–Prausnitz) và nhiệt đẳng tích q_st</div>
+  <p>Trong thực tế, hệ hấp phụ luôn chứa nhiều cấu tử cạnh tranh. Lý thuyết <strong>IAS</strong> (Ideal Adsorbed Solution, 1965) là khung nhiệt động học chuẩn cho hấp phụ đa cấu tử.</p>
+  <div class="eq">
+    <div class="eql">Eq. 20.1 — Langmuir đa cấu tử</div>
+    $$\theta_i = \frac{K_i P_i}{1 + \displaystyle\sum_{j} K_j P_j} \qquad;\qquad \alpha_{ij} = \frac{K_i}{K_j}\text{ (hệ số chọn lọc)}$$
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 20.2 — IAS (Myers–Prausnitz)</div>
+    $$y_i P = x_i P_i^\circ(\pi) \quad;\quad \sum_i x_i = 1 \quad;\quad \pi = \frac{RT}{A_s}\int_0^{P_i^\circ}\frac{n_i^{\circ}(P)}{P}\,dP$$
+    <div class="eqd">x_i: phần mol trong pha hấp phụ; π: spreading pressure (áp suất trải); P_i°: áp suất đơn cấu tử tham chiếu tại cùng π</div>
+  </div>
+  <div class="eq">
+    <div class="eql">Eq. 20.3 — Nhiệt hấp phụ đẳng tích (Clausius–Clapeyron)</div>
+    $$q_{st} = -R\left(\frac{\partial\ln P}{\partial(1/T)}\right)_\theta = RT^2\left(\frac{\partial\ln P}{\partial T}\right)_\theta$$
+    <div class="eqd">q_st [kJ/mol]: đo bằng 2+ đẳng nhiệt tại T khác nhau. q_st &gt; ΔH_vap → chemisorption; q_st ≈ ΔH_vap → physisorption yếu</div>
+  </div>
+  <table class="dt">
+    <thead><tr><th>Hệ hấp phụ</th><th>q_st (kJ/mol)</th><th>Loại</th><th>Ứng dụng</th></tr></thead>
+    <tbody>
+      <tr><td>N₂ / than hoạt tính</td><td>12–18</td><td>Physi</td><td>Đo BET ở 77 K</td></tr>
+      <tr><td>CO₂ / zeolite 13X</td><td>40–50</td><td>Physi mạnh</td><td>Thu hồi CO₂ (CCS)</td></tr>
+      <tr><td>H₂O / silica gel</td><td>50–70</td><td>Physi + H-bond</td><td>Sấy khô</td></tr>
+      <tr><td>CO / Ni xúc tác</td><td class="hco">130–170</td><td class="hco">Chemi</td><td>Fischer–Tropsch</td></tr>
+      <tr><td>H₂ / Pd(111)</td><td class="hco">90–100</td><td class="hco">Chemi</td><td>Phân ly H₂</td></tr>
+    </tbody>
+  </table>
+  <!-- CALC: Isosteric heat -->
+  <div class="cp"><div class="ch"><div class="ci">🌡</div><div><div class="ctt">Máy tính Nhiệt hấp phụ đẳng tích</div><div class="cds">Từ hai điểm (P, T) cùng θ — Clausius–Clapeyron</div></div></div>
+    <div class="cb">
+      <div class="cr"><label>T₁ (°C)</label><input type="range" min="0" max="100" value="25" id="ih-t1" oninput="uIH()"><span class="vl2" id="ih-t1v">25 °C</span></div>
+      <div class="cr"><label>P₁ tại θ (Pa)</label><input type="range" min="10" max="10000" value="500" step="10" id="ih-p1" oninput="uIH()"><span class="vl2" id="ih-p1v">500 Pa</span></div>
+      <div class="cr"><label>T₂ (°C)</label><input type="range" min="30" max="200" value="50" id="ih-t2" oninput="uIH()"><span class="vl2" id="ih-t2v">50 °C</span></div>
+      <div class="cr"><label>P₂ tại cùng θ (Pa)</label><input type="range" min="100" max="50000" value="2000" step="100" id="ih-p2" oninput="uIH()"><span class="vl2" id="ih-p2v">2000 Pa</span></div>
+      <div class="rr"><span class="rl">q_st =</span><span class="rv" id="ih-res">40.2</span><span class="ru">kJ/mol</span><span style="margin-left:auto;font-size:11.5px;color:var(--txd)">Loại: <span id="ih-type" style="color:var(--gd)">Physi mạnh</span></span></div>
+    </div>
+  </div>
+  <div class="qp"><div class="qh">📝 Kiểm tra — Chương 20</div><div class="qb">
+    <div class="qq">Trong cột HPLC pha đảo (C18), hai chất A (K_A = 500) và B (K_B = 50) cạnh tranh hấp phụ. Khi nồng độ B tăng cao, sự hấp phụ của A thay đổi thế nào?</div>
+    <div class="qo-wrap" id="q20-opts">
+      <div class="qo" onclick="CQ('q20',this,true)"><span class="k">A</span>θ_A giảm vì B chiếm vị trí hấp phụ: mẫu số (1 + K_A·P_A + K_B·P_B) tăng → θ_A giảm. Đây là nền tảng thiết kế gradient pha động HPLC.</div>
+      <div class="qo" onclick="CQ('q20',this,false)"><span class="k">B</span>θ_A tăng vì B đẩy A lên bề mặt (như salting-out)</div>
+      <div class="qo" onclick="CQ('q20',this,false)"><span class="k">C</span>A và B không ảnh hưởng nhau vì hệ số K khác nhau</div>
+      <div class="qo" onclick="CQ('q20',this,false)"><span class="k">D</span>Chỉ chất có K lớn hơn (A) bị ảnh hưởng</div>
+    </div>
+    <div class="qfb" id="q20-fb"></div>
+    <button class="qnx" id="q20-next" onclick="SN('s21')">Tiếp: Hạt nhân phi cổ điển →</button>
+  </div></div>
+</section>
+
+<!-- ══ S21: PHI CỔ ĐIỂN & SPINODAL ══ -->
+<section class="sc" id="s21">
+  <div class="stg co">Chương 21</div>
+  <h2 class="stt">Hạt nhân phi cổ điển &amp; Phân hủy spinodal</h2>
+  <div class="ssu">Two-step nucleation, quy tắc Ostwald và phương trình Cahn–Hilliard</div>
+  <p>CNT giả định mầm "nhảy" trực tiếp sang pha tinh thể. Thực nghiệm cryo-EM và SAXS cho thấy nhiều hệ đi qua <strong>trung gian vô định hình</strong>. Song song đó, <em>spinodal decomposition</em> xảy ra không cần rào cản — cơ chế hoàn toàn khác biệt.</p>
+
+  <h3 class="sh">Tạo mầm hai bước (Two-Step Nucleation)</h3>
+  <div class="eq co">
+    <div class="eql">Eq. 21.1 — Vekilov (2004)</div>
+    $$\text{Pha mẹ} \xrightarrow{\text{nhanh}} \text{cluster vô định hình (dense liquid)} \xrightarrow{\text{chậm}} \text{mầm tinh thể}$$
+    $$\Delta G^*_{two\text{-}step} < \Delta G^*_{CNT} \quad\text{vì}\quad \gamma_{cluster} \ll \gamma_{crystal}$$
+    <div class="eqd">Bước 2 xảy ra BÊN TRONG cluster → không cần tạo bề mặt tinh thể/lỏng từ đầu → rào năng lượng thực tế thấp hơn CNT dự đoán nhiều</div>
+  </div>
+  <div class="cd co"><div class="clb">Quy tắc Ostwald (Ostwald's Rule of Stages)</div><p style="font-size:13px;margin:0">Pha hình thành đầu tiên không phải pha bền nhất nhiệt động, mà là pha gần nhất về ΔG với pha mẹ (metastable). Ví dụ: CaCO₃ → vaterite → aragonite → calcite. Vì ΔG* ∝ γ³ → pha metastable có γ nhỏ → ΔG* thấp hơn → hình thành trước.</p></div>
+
+  <h3 class="sh">Phân hủy Spinodal — Cahn–Hilliard</h3>
+  <p>Trong vùng spinodal (∂²G/∂φ² &lt; 0), mọi nhiễu động thành phần đều khuếch đại tự phát — <strong>không cần rào cản năng lượng</strong>.</p>
+  <div class="eq co">
+    <div class="eql">Eq. 21.2–21.3 — Cahn–Hilliard</div>
+    $$\frac{\partial\phi}{\partial t} = M\nabla^2\!\!\left[\frac{\partial f}{\partial\phi} - 2\kappa\nabla^2\phi\right]$$
+    $$q_m = \frac{1}{\sqrt{2}}\sqrt{\frac{-f''}{2\kappa}} \quad;\quad \lambda^* = \frac{2\pi}{q_m} \sim 10\text{ nm–}10\;\mu m$$
+    <div class="eqd">φ: biến thứ tự; M: linh động; f'': ∂²f/∂φ² &lt; 0 trong spinodal; κ: hệ số gradient năng lượng; λ*: bước sóng tăng trưởng nhanh nhất</div>
+  </div>
+  <table class="dt">
+    <thead><tr><th>Đặc điểm</th><th>Nucleation &amp; Growth</th><th>Spinodal Decomposition</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Rào cản ΔG*</strong></td><td class="hg">Có — cần kích động nhiệt</td><td class="ht">Không — tự phát</td></tr>
+      <tr><td><strong>Vùng giản đồ pha</strong></td><td>Metastable (binodal–spinodal)</td><td>Unstable (trong spinodal)</td></tr>
+      <tr><td><strong>Hình thái ban đầu</strong></td><td>Hạt cầu rời rạc trong nền</td><td>Cấu trúc liên tục (cocontinuous)</td></tr>
+      <tr><td><strong>Ứng dụng</strong></td><td>Kết tinh, sấy phun, vi nang hóa</td><td>Ceramic xốp, polymer blend, thực phẩm</td></tr>
+    </tbody>
+  </table>
+  <div class="al cor"><strong>Ứng dụng kỹ thuật:</strong> Spinodal trong hợp kim Al–Zn → cứng vững nanoscale. Borosilicate → tách pha → ceramic xốp Vycor. PS/PVME blend → kiểm soát hình thái màng. Trong thực phẩm → texture dầu/nước.</div>
+
+  <!-- FINAL QUIZ -->
+  <div class="qp"><div class="qh">📝 Câu hỏi tổng hợp — Chương 21</div><div class="qb">
+    <div class="qq">Kết tinh lysozyme từ dung dịch S = 5: SAXS thấy cluster đặc ~50 nm trước khi tinh thể xuất hiện; tốc độ J thực tế cao hơn CNT dự đoán 10 bậc. Giải thích phù hợp nhất:</div>
+    <div class="qo-wrap" id="q21-opts">
+      <div class="qo" onclick="CQ('q21',this,false)"><span class="k">A</span>CNT sai vì không tính đến nhiệt độ chính xác</div>
+      <div class="qo" onclick="CQ('q21',this,true)"><span class="k">B</span>Two-step nucleation: cluster vô định hình (~50 nm) có γ_cluster ≪ γ_crystal → ΔG* thực tế thấp hơn CNT → J cao hơn nhiều bậc. Tinh thể nucleate bên trong cluster.</div>
+      <div class="qo" onclick="CQ('q21',this,false)"><span class="k">C</span>Spinodal decomposition xảy ra thay vì tạo mầm — không cần rào cản</div>
+      <div class="qo" onclick="CQ('q21',this,false)"><span class="k">D</span>Sai số thực nghiệm — SAXS không đủ nhạy</div>
+    </div>
+    <div class="qfb" id="q21-fb"></div>
+    <button class="qnx" id="q21-next" style="display:inline-flex" onclick="finishAll()">Hoàn thành toàn bộ 22 chương 🎓</button>
+  </div></div>
+
+  <!-- COMPLETION CARD -->
+  <div id="done-card" style="display:none;margin:30px 0">
+    <div style="background:linear-gradient(135deg,rgba(15,163,177,.15),rgba(155,114,207,.12),rgba(232,184,75,.1));border:1px solid rgba(155,114,207,.4);border-radius:15px;padding:36px;text-align:center">
+      <div style="font-size:46px;margin-bottom:14px">🎓</div>
+      <h3 style="font-family:'Crimson Pro',serif;font-size:26px;color:var(--cr);margin-bottom:7px">Xuất sắc!</h3>
+      <p style="color:var(--txm);font-size:13.5px;margin-bottom:22px;line-height:1.8">Bạn đã hoàn thành toàn bộ 22 chương — từ cơ bản đến biên giới nghiên cứu của nhiệt động lực học bề mặt phân chia pha.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin:0 auto 22px">
+        <div style="background:var(--bg3);border-radius:9px;padding:13px"><div style="font-size:22px;font-family:'Crimson Pro',serif;color:var(--gd)">22</div><div style="font-size:10px;color:var(--txd);margin-top:3px">Chương</div></div>
+        <div style="background:var(--bg3);border-radius:9px;padding:13px"><div style="font-size:22px;font-family:'Crimson Pro',serif;color:var(--tll)">80+</div><div style="font-size:10px;color:var(--txd);margin-top:3px">Phương trình</div></div>
+        <div style="background:var(--bg3);border-radius:9px;padding:13px"><div style="font-size:22px;font-family:'Crimson Pro',serif;color:var(--vi)">19</div><div style="font-size:10px;color:var(--txd);margin-top:3px">Bài quiz</div></div>
+        <div style="background:var(--bg3);border-radius:9px;padding:13px"><div style="font-size:22px;font-family:'Crimson Pro',serif;color:var(--gr)">12</div><div style="font-size:10px;color:var(--txd);margin-top:3px">Máy tính</div></div>
+      </div>
+      <div style="text-align:left;max-width:580px;margin:0 auto">
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--vi);margin-bottom:10px">Tài liệu tham khảo</div>
+        <ol style="font-size:12.5px;color:var(--tx);padding-left:18px;line-height:2.1">
+          <li>Israelachvili, <em>Intermolecular and Surface Forces</em>, 3rd Ed. (Academic Press, 2011)</li>
+          <li>Adamson &amp; Gast, <em>Physical Chemistry of Surfaces</em>, 6th Ed. (Wiley, 1997)</li>
+          <li>Lyklema, <em>Fundamentals of Interface &amp; Colloid Science</em>, Vol. I–V (Elsevier)</li>
+          <li>Hiemenz &amp; Rajagopalan, <em>Principles of Colloid and Surface Chemistry</em>, 3rd Ed.</li>
+          <li>De Gennes, Brochard-Wyart &amp; Quéré, <em>Capillarity and Wetting Phenomena</em> (Springer, 2004)</li>
+          <li>Bergeron, <em>Forces and structure in thin liquid soap films</em>, J. Phys. CM (1999)</li>
+          <li>Vekilov, <em>Two-step mechanism for the nucleation of crystals from solution</em>, J. Cryst. Growth Des. (2004)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /ca -->
+</main>
+
+<script>
+// ══ QUIZ DATA ══════════════════════════════════════════════
+const QA = {
+  q1:{c:'B',ok:'Đúng! 1 N/m = 1 N·m/m² = 1 J/m². Sức căng bề mặt vừa là lực trên chiều dài, vừa là năng lượng để tạo diện tích mới. Hai cách đều đúng trong SI.',ng:'Chưa đúng. N/m = J/m² vì 1 J = 1 N·m. Đây là đơn vị SI chuẩn của sức căng bề mặt.'},
+  q2:{c:'B',ok:'Đúng! Gibbs: Γ = −(c/RT)(dγ/dc). NaCl tăng γ → dγ/dc > 0 → Γ < 0: hấp phụ âm. Nồng độ NaCl tại bề mặt thấp hơn trong lòng dung dịch.',ng:'Chưa đúng. dγ/dc > 0 (γ tăng khi thêm NaCl) → Γ < 0. NaCl bị "đẩy ra" khỏi bề mặt.'},
+  q3:{c:'B',ok:'Đúng! Bong bóng xà phòng có HAI bề mặt lỏng–khí. Mỗi bề mặt đóng góp 2γ/R → ΔP = 4γ/R = 4×0.025/0.02 = 5 Pa.',ng:'Chưa đúng. Bong bóng xà phòng ≠ giọt lỏng. Có màng mỏng với HAI bề mặt → ΔP = 4γ/R.'},
+  q4:{c:'B',ok:'Đúng! Kelvin: hạt nhỏ có độ hòa tan cao hơn → vật chất khuếch tán từ hạt nhỏ sang hạt lớn → hạt nhỏ biến mất, hạt lớn phát triển.',ng:'Chưa đúng. S_r ∝ exp(2γVm/rRT). Hạt nhỏ → S_r lớn → hòa tan nhiều → teo lại.'},
+  q5:{c:'B',ok:'Đúng! Langmuir: đơn lớp trên bề mặt đồng nhất. BET: đa lớp — cơ sở đo S_BET bằng N₂ ở 77 K.',ng:'Chưa đúng. Khác biệt cốt lõi: đơn lớp (Langmuir) vs đa lớp (BET).'},
+  q7:{c:'B',ok:'Đúng! Lá sen có vi/nano cấu trúc nhám giữ bọt khí bên dưới giọt → Cassie–Baxter → θ > 150° → tự làm sạch (hiệu ứng hoa sen).',ng:'Chưa đúng. Wenzel (lỏng lấp đầy nhám) làm giọt BÁM CHẶT hơn. Cassie–Baxter (bọt khí giữ lại) mới cho tự làm sạch.'},
+  q9:{c:'B',ok:'Đúng! Nước siêu sạch không có bụi/vi khuẩn → không có tạo mầm dị thể. Chỉ có đồng thể với ΔG* rất lớn. Cần quá lạnh sâu (−40°C) để J đủ lớn.',ng:'Chưa đúng. Vấn đề là thiếu vị trí tạo mầm dị thể. Không có bụi → phải dựa vào đồng thể với ΔG* lớn hơn nhiều.'},
+  q10:{c:'B',ok:'Đúng! ∂γ/∂T < 0 → tâm nóng có γ thấp → dòng Marangoni từ tâm ra rìa → bể chảy rộng → mối hàn rộng, nông. Thêm S hoặc O làm đảo chiều ∂γ/∂T → mối hàn hẹp sâu.',ng:'Chưa đúng. Marangoni đi từ γ THẤP (tâm nóng) sang γ CAO (rìa lạnh).'},
+  q11:{c:'B',ok:'Đúng! Ca²⁺ (z=2): κ ∝ √(Σcᵢzᵢ²) → λ_D giảm mạnh → lớp kép bị nén → V_EDL giảm → Van der Waals thắng. Schulze–Hardy: nồng độ keo tụ ∝ z⁻⁶ → Ca²⁺ hiệu quả gấp 64 lần Na⁺.',ng:'Chưa đúng. Cơ chế là DLVO: ion hóa trị 2 nén lớp kép mạnh → keo tụ.'},
+  q12:{c:'C',ok:'Đúng! Π_struct (cấu trúc nước ở bề mặt) và Π_steric (đầu phân cực surfactant) cân bằng Π_VdW âm tại h ≈ 5 nm → cân bằng ổn định.',ng:'Chưa đúng. Newton black film ổn định nhờ Π_struct + Π_steric, không phải vì Hamaker âm hay màng quá mỏng.'},
+  q13:{c:'A',ok:'Đúng! S_nước/dầu = γ_dầu − γ_nước − γ_d/n ≈ 30−72−50 = −92 mN/m ≪ 0. γ_nước rất cao là nguyên nhân cốt lõi khiến nước không trải rộng trên dầu.',ng:'Chưa đúng. Áp dụng S = γ_nền − γ_lỏng − γ_lỏng/nền. Tỷ trọng và độ nhớt không xuất hiện trong điều kiện nhiệt động.'},
+  q14:{c:'B',ok:'Đúng! P = 0.28 < 1/3 → đầu SO₄⁻ lớn, đuôi C₁₂ nhỏ → micelle cầu → Winsor I (O/W).',ng:'Chưa đúng. P < 1/3 → micelle cầu (Winsor I). Cần P ≈ 1 cho lamellar, P > 1 cho micelle ngược (Winsor II).'},
+  q15:{c:'B',ok:'Đúng! Protein bia (LTP1, β-glucan) tạo màng visco-đàn hồi: E_G lớn (kháng biến dạng), η_s cao (chậm drainage), Π_steric (ngăn màng mỏng). Lý do bia lọc protein kỹ → bọt kém hơn.',ng:'Chưa đúng. CO₂ và ethanol có ảnh hưởng nhưng cơ chế chính là lưu biến học bề mặt từ protein và β-glucan.'},
+  q16:{c:'A',ok:'Đúng! Δθ nhỏ (bề mặt A) → lực giữ giọt tại đường tiếp xúc yếu → giọt dễ lăn, cuốn bụi bẩn. Δθ lớn (bề mặt B) → giọt bị "kẹt" dù θ_a thấp hơn.',ng:'Chưa đúng. Góc tiếp xúc tiến θ_a cao không đồng nghĩa tự làm sạch. Trễ tiếp xúc Δθ = θ_a − θ_r mới là thước đo linh động của giọt.'},
+  q17:{c:'B',ok:'Đúng! η_EW = ε₀ε_rV²/(2γd) luôn dương → cosθ tăng → θ giảm (giọt trải rộng). Tác động như nhau với cả điện thế dương và âm (phụ thuộc V², không phụ thuộc dấu).',ng:'Chưa đúng. η_EW ∝ V² (luôn dương, không phụ thuộc dấu) → θ luôn giảm khi tăng |V|. Không chỉ áp dụng cho thủy ngân — EWOD trên điện môi là ứng dụng quan trọng nhất hiện nay.'},
+  q18:{c:'B',ok:'Đúng! Plateau nằm ngang trên Π–A là dấu hiệu chuyển pha bậc nhất: hai pha LE và LC cùng tồn tại ở cùng Π (tương tự hơi + lỏng 3D). Đặc trưng của DPPC và nhiều lipid màng sinh học.',ng:'Chưa đúng. Plateau không phải sập màng (xảy ra ở Π cao hơn nhiều). Đây là chuyển pha LE→LC — một trong những đặc trưng quan trọng nhất của đường Π–A.'},
+  q19:{c:'B',ok:'Đúng! Ở 0.15 mol/L NaCl, λ_D ≈ 0.8 nm — quá nhỏ, DLVO thất bại hoàn toàn (lực đẩy điện chỉ tầm 1 nm). PEG brush với L ~ 5–20 nm ≫ λ_D → steric stabilization hiệu quả, không phụ thuộc điện ly.',ng:'Chưa đúng. Ở nồng độ muối sinh lý, λ_D quá nhỏ để DLVO hoạt động. Tăng |ζ| không giúp gì khi lớp kép bị nén đến mức không còn ngăn cản Van der Waals.'},
+  q20:{c:'A',ok:'Đúng! Langmuir đa cấu tử: θ_A = K_A·P_A/(1 + K_A·P_A + K_B·P_B). Khi P_B tăng → mẫu số tăng → θ_A giảm. Đây là cơ sở của gradient elution trong HPLC: tăng nồng độ dung môi mạnh (B) để đẩy chất A ra khỏi cột.',ng:'Chưa đúng. Cạnh tranh hấp phụ: B chiếm vị trí → A bị đẩy ra khỏi bề mặt. Không phải salting-out vì cơ chế hoàn toàn khác.'},
+  q21:{c:'B',ok:'Đúng! Two-step nucleation (Vekilov 2004): cluster đặc vô định hình có γ_cluster ≪ γ_crystal → ΔG* thực tế thấp hơn CNT dự đoán nhiều bậc → J thực tế cao hơn. SAXS thấy cluster là bằng chứng trực tiếp. Tinh thể hình thành BÊN TRONG cluster.',ng:'Chưa đúng. Cần phân biệt: (1) Spinodal không có rào cản ΔG* nhưng SAXS cho thấy vẫn có rào (cluster có thể sống hoặc tan); (2) Sai số thực nghiệm không đến mức 10 bậc. Đây là bằng chứng rõ ràng của two-step nucleation.'}
+};
+
+// Tổng số quiz
+const TOTAL_Q = 19;
+
+function CQ(id, el, ok) {
+  const opts = document.getElementById(id+'-opts');
+  if (opts.dataset.answered) return;
+  opts.dataset.answered = '1';
+  const ans = QA[id];
+  opts.querySelectorAll('.qo').forEach(o => {
+    if (o.querySelector('.k').textContent === ans.c) o.classList.add('ok');
+    else o.style.opacity = '.4';
+  });
+  if (!ok) el.classList.add('ng');
+  const fb = document.getElementById(id+'-fb');
+  fb.textContent = (ok?'✓ ':'✗ ') + (ok?ans.ok:ans.ng);
+  fb.className = 'qfb show '+(ok?'ok-f':'ng-f');
+  const nb = document.getElementById(id+'-next');
+  if (nb) nb.classList.add('show');
+  uProg();
+}
+
+function SN(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+function finishAll() {
+  document.getElementById('done-card').style.display = 'block';
+  document.getElementById('done-card').scrollIntoView({behavior:'smooth'});
+  document.getElementById('pfi').style.width = '100%';
+  document.getElementById('ppct').textContent = '100%';
+}
+
+function uProg() {
+  const done = document.querySelectorAll('[id$="-opts"][data-answered]').length;
+  const pct = Math.min(100, Math.round(done/TOTAL_Q*100));
+  document.getElementById('pfi').style.width = pct+'%';
+  document.getElementById('ppct').textContent = pct+'%';
+}
+
+function sa(el) {
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tcap').textContent = el.textContent.trim().replace(/\d{2}\s*/,'').replace('✓','').trim();
+}
+
+// IntersectionObserver — auto-highlight nav
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if (!e.isIntersecting) return;
+    const id = e.target.id;
+    document.querySelectorAll('.ni').forEach(item=>{
+      if (item.getAttribute('href')==='#'+id){
+        item.classList.add('active');
+        document.getElementById('tcap').textContent = item.textContent.trim().replace(/\d{2}\s*/,'').replace('✓','').trim();
+      } else item.classList.remove('active');
+    });
+  });
+},{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('.sc').forEach(s=>obs.observe(s));
+
+// ══ CALCULATORS ════════════════════════════════════════════
+
+// Gibbs
+function uGb(){
+  const sl=parseFloat(document.getElementById('gb-sl').value);
+  const T=parseFloat(document.getElementById('gb-T').value)+273.15;
+  document.getElementById('gb-slv').textContent=sl+' mN/m';
+  document.getElementById('gb-Tv').textContent=(T-273.15).toFixed(0)+' °C';
+  const G=-sl*1e-3/(8.314*T);
+  document.getElementById('gb-r').textContent=(G*1e6).toFixed(2);
+  document.getElementById('gb-a').textContent=(1/(G*6.022e23)*1e18).toFixed(2);
+}
+
+// Young-Laplace
+function uYL(){
+  const R=parseFloat(document.getElementById('yl-r').value)*1e-6;
+  const g=parseFloat(document.getElementById('yl-g').value)*1e-3;
+  const th=parseFloat(document.getElementById('yl-t').value)*Math.PI/180;
+  document.getElementById('yl-rv').textContent=parseFloat(document.getElementById('yl-r').value)+' μm';
+  document.getElementById('yl-gv').textContent=parseFloat(document.getElementById('yl-g').value)+' mN/m';
+  document.getElementById('yl-tv').textContent=parseFloat(document.getElementById('yl-t').value)+'°';
+  document.getElementById('yl-dp').textContent=Math.round(2*g/R);
+  document.getElementById('yl-h').textContent=(2*g*Math.cos(th)/(998*9.81*R)*100).toFixed(1);
+}
+
+// Kelvin
+let kvChart=null;
+function uKv(){
+  const r=parseFloat(document.getElementById('kv-r').value)*1e-9;
+  const g=parseFloat(document.getElementById('kv-g').value)*1e-3;
+  const T=parseFloat(document.getElementById('kv-t').value)+273.15;
+  document.getElementById('kv-rv').textContent=parseFloat(document.getElementById('kv-r').value)+' nm';
+  document.getElementById('kv-gv').textContent=parseFloat(document.getElementById('kv-g').value)+' mN/m';
+  document.getElementById('kv-tv').textContent=parseFloat(document.getElementById('kv-t').value)+' °C';
+  const ratio=Math.exp(2*g*18e-6/(r*8.314*T));
+  document.getElementById('kv-res').textContent=ratio.toFixed(3);
+  document.getElementById('kv-pct').textContent=((ratio-1)*100).toFixed(1);
+  const rs=Array.from({length:50},(_,i)=>(i+1)*2);
+  const data=rs.map(ri=>Math.exp(2*g*18e-6/(ri*1e-9*8.314*T)));
+  const ctx=document.getElementById('kv-chart').getContext('2d');
+  if(kvChart)kvChart.destroy();
+  kvChart=new Chart(ctx,{type:'line',data:{labels:rs,datasets:[{label:'P_r/P∞',data,borderColor:'#0fa3b1',backgroundColor:'rgba(15,163,177,.1)',borderWidth:2,pointRadius:0,fill:true,tension:.4}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'r (nm)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9},maxTicksLimit:10},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'P_r/P∞',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}}); 
+}
+
+// Langmuir
+let laChart=null;
+function uLa(){
+  const K=parseFloat(document.getElementById('la-k').value)*1e-3;
+  const qm=parseFloat(document.getElementById('la-q').value);
+  document.getElementById('la-kv').textContent=parseFloat(document.getElementById('la-k').value);
+  document.getElementById('la-qv').textContent=qm.toFixed(1);
+  const P=Array.from({length:60},(_,i)=>i*50);
+  const qL=P.map(p=>qm*K*p/(1+K*p));
+  const qF=P.map(p=>p>0?0.8*Math.pow(p*.001,.6):0);
+  const ctx=document.getElementById('la-chart').getContext('2d');
+  if(laChart)laChart.destroy();
+  laChart=new Chart(ctx,{type:'line',data:{labels:P,datasets:[{label:'Langmuir',data:qL,borderColor:'#0fa3b1',borderWidth:2,pointRadius:0,fill:false,tension:.3},{label:'Freundlich (n=1.7)',data:qF,borderColor:'#e8b84b',borderWidth:2,borderDash:[6,3],pointRadius:0,fill:false,tension:.3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'P (Pa)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9},maxTicksLimit:8},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'q (mmol/g)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}}); 
+}
+
+// Contact Angle
+function uCA(){
+  const ty=parseFloat(document.getElementById('ca-y').value);
+  const r=parseFloat(document.getElementById('ca-r').value);
+  const f1=parseFloat(document.getElementById('ca-f').value);
+  document.getElementById('ca-yv').textContent=ty+'°';
+  document.getElementById('ca-rv').textContent=r.toFixed(2);
+  document.getElementById('ca-fv').textContent=f1.toFixed(2);
+  document.getElementById('ca-ry').textContent=ty+'°';
+  const cosY=Math.cos(ty*Math.PI/180);
+  const cl=x=>Math.max(-1,Math.min(1,x));
+  const ang=c=>c<-1?180:c>1?0:Math.round(Math.acos(cl(c))*180/Math.PI);
+  document.getElementById('ca-rw').textContent=ang(r*cosY)+'°';
+  document.getElementById('ca-rc').textContent=ang(f1*cosY-(1-f1))+'°';
+}
+
+// CNT
+let ctChart=null;
+function uCT(){
+  const g=parseFloat(document.getElementById('ct-g').value)*1e-3;
+  const S=parseFloat(document.getElementById('ct-s').value);
+  const T=parseFloat(document.getElementById('ct-t').value)+273.15;
+  const th=parseFloat(document.getElementById('ct-th').value)*Math.PI/180;
+  document.getElementById('ct-gv').textContent=parseFloat(document.getElementById('ct-g').value)+' mN/m';
+  document.getElementById('ct-sv').textContent=parseFloat(document.getElementById('ct-s').value).toFixed(2);
+  document.getElementById('ct-tv').textContent=parseFloat(document.getElementById('ct-t').value)+' °C';
+  document.getElementById('ct-thv').textContent=parseFloat(document.getElementById('ct-th').value)+'°';
+  const Vm=18e-6,R=8.314,kB=1.38e-23;
+  const dGv=R*T*Math.log(S)/Vm;
+  const rs=2*g/dGv;
+  const dGs=16*Math.PI*g**3/(3*dGv**2);
+  const dGkBT=dGs/kB/T;
+  const cosT=Math.cos(th);
+  const f=(2+cosT)*(1-cosT)**2/4;
+  document.getElementById('ct-r').textContent=(rs*1e9).toFixed(2);
+  document.getElementById('ct-dg').textContent=dGkBT.toFixed(1);
+  document.getElementById('ct-dh').textContent=(f*dGkBT).toFixed(1);
+  const rArr=Array.from({length:80},(_,i)=>(i+1)*rs*2/40);
+  const dGs_=rArr.map(r=>(-(4/3)*Math.PI*r**3*dGv+4*Math.PI*r**2*g)/kB/T);
+  const ctx=document.getElementById('ct-chart').getContext('2d');
+  if(ctChart)ctChart.destroy();
+  ctChart=new Chart(ctx,{type:'line',data:{labels:rArr.map(r=>(r*1e9).toFixed(1)),datasets:[{label:'ΔG(r)/k_BT',data:dGs_,borderColor:'#e8b84b',backgroundColor:'rgba(232,184,75,.08)',borderWidth:2,pointRadius:0,fill:true,tension:.3},{label:'r*',data:rArr.map(r=>Math.abs(r-rs)<(rArr[1]-rArr[0])?dGkBT:null),borderColor:'#f06464',backgroundColor:'#f06464',pointRadius:8,pointStyle:'circle',showLine:false}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'r (nm)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9},maxTicksLimit:10},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'ΔG/k_BT',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}});
+}
+
+// Adhesion
+function uAd(){
+  const sg=parseFloat(document.getElementById('ad-sg').value);
+  const sl=parseFloat(document.getElementById('ad-sl').value);
+  const lg=parseFloat(document.getElementById('ad-lg').value);
+  document.getElementById('ad-sgv').textContent=sg;
+  document.getElementById('ad-slv').textContent=sl;
+  document.getElementById('ad-lgv').textContent=lg;
+  const cosY=(sg-sl)/lg;
+  const th=Math.abs(cosY)<=1?Math.round(Math.acos(Math.max(-1,Math.min(1,cosY)))*180/Math.PI):(cosY>1?0:180);
+  const Wa=lg*(1+Math.max(-1,Math.min(1,cosY)));
+  const Sp=sg-sl-lg;
+  document.getElementById('ad-th').textContent=th+'°';
+  document.getElementById('ad-wa').textContent=Wa.toFixed(1);
+  const se=document.getElementById('ad-s');
+  se.textContent=Sp.toFixed(1);se.style.color=Sp>0?'var(--ok)':'var(--er)';
+  const we=document.getElementById('ad-w');
+  if(Sp>0){we.textContent='Hoàn toàn';we.style.color='var(--ok)';}
+  else if(th<90){we.textContent='Một phần';we.style.color='var(--tll)';}
+  else{we.textContent='Kỵ nước';we.style.color='var(--co)';}
+}
+
+// Gibbs Elasticity
+let elChart=null;
+function uEl(){
+  const E0=parseFloat(document.getElementById('el-e0').value);
+  const D=parseFloat(document.getElementById('el-d').value)*1e-10;
+  const sl=parseFloat(document.getElementById('el-sl').value);
+  document.getElementById('el-e0v').textContent=E0+' mN/m';
+  document.getElementById('el-dv').textContent=parseFloat(document.getElementById('el-d').value);
+  document.getElementById('el-slv').textContent=sl;
+  const fs=Array.from({length:60},(_,i)=>Math.pow(10,-3+i*6/59));
+  const Er=fs.map(w=>{const e=Math.sqrt(D*w/2)*sl;return E0/(1+2*e+2*e**2);});
+  const Ei=fs.map(w=>{const e=Math.sqrt(D*w/2)*sl;return E0*e/(1+2*e+2*e**2);});
+  const ctx=document.getElementById('el-chart').getContext('2d');
+  if(elChart)elChart.destroy();
+  elChart=new Chart(ctx,{type:'line',data:{labels:fs.map(f=>f.toExponential(0)),datasets:[{label:"E' (đàn hồi)",data:Er,borderColor:'#0fa3b1',borderWidth:2.5,pointRadius:0,fill:false,tension:.3},{label:"E'' (nhớt)",data:Ei,borderColor:'#9b72cf',borderWidth:2,borderDash:[6,3],pointRadius:0,fill:false,tension:.3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{type:'logarithmic',title:{display:true,text:'ω (rad/s)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9}},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'E (mN/m)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}});
+}
+
+// Cox-Voinov
+let cvChart=null;
+function uCV(){
+  const ts=parseFloat(document.getElementById('cv-ts').value);
+  const Ca=parseFloat(document.getElementById('cv-ca').value)*1e-3;
+  const lnL=parseFloat(document.getElementById('cv-ln').value);
+  document.getElementById('cv-tsv').textContent=ts+'°';
+  document.getElementById('cv-cav').textContent=parseFloat(document.getElementById('cv-ca').value).toFixed(1)+'×10⁻³';
+  document.getElementById('cv-lnv').textContent=lnL;
+  const ts_rad=ts*Math.PI/180;
+  const td3=ts_rad**3+9*Ca*lnL;
+  const td=Math.pow(td3,1/3)*180/Math.PI;
+  document.getElementById('cv-res').textContent=td.toFixed(1);
+  document.getElementById('cv-dth').textContent=(td>ts?'+':'')+(td-ts).toFixed(1)+'°';
+  const Cas=Array.from({length:40},(_,i)=>i*0.25e-3);
+  const tds=Cas.map(c=>{const t3=ts_rad**3+9*c*lnL;return Math.pow(t3,1/3)*180/Math.PI;});
+  const ctx=document.getElementById('cv-chart').getContext('2d');
+  if(cvChart)cvChart.destroy();
+  cvChart=new Chart(ctx,{type:'line',data:{labels:Cas.map(c=>(c*1000).toFixed(1)),datasets:[{label:'θ_d (°) vs Ca',data:tds,borderColor:'#e8b84b',backgroundColor:'rgba(232,184,75,.08)',borderWidth:2,pointRadius:0,fill:true,tension:.3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'Ca (×10⁻³)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9}},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'θ_d (°)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}});
+}
+
+// EWOD
+let ewChart=null;
+function uEW(){
+  const ty=parseFloat(document.getElementById('ew-ty').value);
+  const g=parseFloat(document.getElementById('ew-g').value)*1e-3;
+  const er=parseFloat(document.getElementById('ew-er').value);
+  const d=parseFloat(document.getElementById('ew-d').value)*1e-6;
+  const V=parseFloat(document.getElementById('ew-v').value);
+  document.getElementById('ew-tyv').textContent=ty+'°';
+  document.getElementById('ew-gv').textContent=parseFloat(document.getElementById('ew-g').value)+' mN/m';
+  document.getElementById('ew-erv').textContent=er;
+  document.getElementById('ew-dv').textContent=parseFloat(document.getElementById('ew-d').value)+' μm';
+  document.getElementById('ew-vv').textContent=V+' V';
+  const e0=8.854e-12;
+  const eta=e0*er*V**2/(2*g*d);
+  const cosY=Math.cos(ty*Math.PI/180);
+  const cosT=Math.min(1,cosY+eta);
+  const theta=Math.round(Math.acos(Math.max(-1,cosT))*180/Math.PI);
+  document.getElementById('ew-res').textContent=theta+'°';
+  document.getElementById('ew-eta').textContent=eta.toFixed(3);
+  const Vs=Array.from({length:40},(_,i)=>i*5);
+  const thetas=Vs.map(v=>{const et=e0*er*v**2/(2*g*d);const ct=Math.min(1,cosY+et);return Math.round(Math.acos(Math.max(-1,ct))*180/Math.PI);});
+  const ctx=document.getElementById('ew-chart').getContext('2d');
+  if(ewChart)ewChart.destroy();
+  ewChart=new Chart(ctx,{type:'line',data:{labels:Vs,datasets:[{label:'θ(V) °',data:thetas,borderColor:'#9b72cf',backgroundColor:'rgba(155,114,207,.1)',borderWidth:2,pointRadius:0,fill:true,tension:.3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'V (Volt)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9}},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'θ (°)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}});
+}
+
+// Π-A Langmuir Monolayer
+let paChart=null;
+function uPA(){
+  const b=parseFloat(document.getElementById('pa-b').value);
+  const a=parseFloat(document.getElementById('pa-a').value);
+  const T=parseFloat(document.getElementById('pa-t').value)+273.15;
+  document.getElementById('pa-bv').textContent=b.toFixed(2);
+  document.getElementById('pa-av').textContent=a.toFixed(1);
+  document.getElementById('pa-tv').textContent=(T-273.15).toFixed(0)+' °C';
+  const kBnm=1.38e-23*1e18; // k_BT in mN·nm² units for 2D
+  const kBT=kBnm*T;
+  const As=Array.from({length:80},(_,i)=>b+0.05+i*0.05);
+  const ideal=As.map(A=>kBT/A);
+  const volmer=As.map(A=>kBT/(A-b));
+  const vdw=As.map(A=>{const Pi=kBT/(A-b)-a/A**2;return Math.max(0,Math.min(Pi,80));});
+  const ctx=document.getElementById('pa-chart').getContext('2d');
+  if(paChart)paChart.destroy();
+  paChart=new Chart(ctx,{type:'line',data:{labels:As.map(a=>a.toFixed(2)),datasets:[{label:'Khí lý tưởng 2D',data:ideal,borderColor:'#8a9ab5',borderWidth:1.5,borderDash:[4,3],pointRadius:0,fill:false,tension:.3},{label:'Volmer',data:volmer,borderColor:'#e8b84b',borderWidth:2,pointRadius:0,fill:false,tension:.3},{label:'Van der Waals 2D',data:vdw,borderColor:'#0fa3b1',borderWidth:2.5,pointRadius:0,fill:false,tension:.3}]},options:{responsive:true,plugins:{legend:{labels:{color:'#8a9ab5',font:{size:10.5}}}},scales:{x:{title:{display:true,text:'A (nm²/phân tử)',color:'#5a6e8a',font:{size:10.5}},ticks:{color:'#5a6e8a',font:{size:9},maxTicksLimit:8},grid:{color:'rgba(100,140,200,.1)'}},y:{title:{display:true,text:'Π (mN/m)',color:'#5a6e8a',font:{size:10.5}},min:0,max:80,ticks:{color:'#5a6e8a',font:{size:9.5}},grid:{color:'rgba(100,140,200,.1)'}}}}});
+}
+
+// Isosteric Heat
+function uIH(){
+  const T1=parseFloat(document.getElementById('ih-t1').value)+273.15;
+  const P1=parseFloat(document.getElementById('ih-p1').value);
+  const T2=parseFloat(document.getElementById('ih-t2').value)+273.15;
+  const P2=parseFloat(document.getElementById('ih-p2').value);
+  document.getElementById('ih-t1v').textContent=(T1-273.15).toFixed(0)+' °C';
+  document.getElementById('ih-p1v').textContent=P1+' Pa';
+  document.getElementById('ih-t2v').textContent=(T2-273.15).toFixed(0)+' °C';
+  document.getElementById('ih-p2v').textContent=P2+' Pa';
+  if(T2<=T1||P2<=P1){document.getElementById('ih-res').textContent='—';return;}
+  const qst=-8.314*Math.log(P2/P1)/(1/T2-1/T1)/1000;
+  document.getElementById('ih-res').textContent=Math.abs(qst).toFixed(1);
+  const t=Math.abs(qst);
+  let type='';
+  if(t<20)type='Physi yếu';
+  else if(t<40)type='Physisorption';
+  else if(t<80)type='Physi mạnh / H-bond';
+  else if(t<150)type='Chemisorption';
+  else type='Chemi mạnh';
+  document.getElementById('ih-type').textContent=type;
+}
+
+// INIT
+window.addEventListener('load',()=>{
+  renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  uGb();uYL();uKv();uLa();uCA();uCT();uAd();uEl();uCV();uEW();uPA();uIH();
+});
+</script>
+</body>
+</html>
